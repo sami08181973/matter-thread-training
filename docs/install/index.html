@@ -1,19 +1,19 @@
 <!--
-  Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
-  Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+  Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.
+  Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd">
-  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design labs Pvt Ltd">
+  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd">
+  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matter &amp; Thread Training — Mandatory Lab Setup | Embedded AI Design labs Pvt Ltd</title>
+  <title>Matter &amp; Thread Training — Mandatory Lab Setup | Embedded AI Design Labs Pvt Ltd</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design labs Pvt Ltd</div>
+  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design Labs Pvt Ltd</div>
   <header class="site-header">
     <div class="container">
       <h1>Matter-over-Thread Embedded IoT Training</h1>
@@ -54,6 +54,66 @@
           <tr><td>6</td><td>VS Code, ESP-IDF or Nordic SDK — advantageous</td><td>Installation guides below</td></tr>
         </tbody>
       </table>
+    </section>
+
+    <section>
+      <h2>Training Modules (Presentations &amp; GUI)</h2>
+      <p class="lead">Structured curriculum with HTML presentations, interactive GUI, and matching C/C++ lab source.</p>
+      <div class="card-grid">
+        <a href="../modules/module8/index.html" class="card">
+          <span class="card-icon">M8</span>
+          <h3>Module 8 — Capstone Smart Home</h3>
+          <p>E2E integration: Light, Plug, Sensor, OTBR, Matter Controller, testing &amp; validation.</p>
+          <span class="badge required">MAT-REQ-035..038</span>
+        </a>
+        <a href="../modules/module7/index.html" class="card">
+          <span class="card-icon">M7</span>
+          <h3>Module 7 — Security, OTA &amp; Debugging</h3>
+          <p>PASE/CASE, secure OTA, Wireshark, OpenThread sniffer, diagnostics, cloud virtual hardware.</p>
+          <span class="badge required">MAT-REQ-027..034</span>
+        </a>
+        <a href="../modules/module6/index.html" class="card">
+          <span class="card-icon">M6</span>
+          <h3>Module 6 — Thread Network Formation</h3>
+          <p>Network creation, join, OTBR, unicast/multicast, Matter IoT mesh.</p>
+          <span class="badge required">MAT-REQ-021..026</span>
+        </a>
+        <a href="../modules/module5/index.html" class="card">
+          <span class="card-icon">M5</span>
+          <h3>Module 5 — Thread Protocol Fundamentals</h3>
+          <p>IPv6 mesh, roles, OTBR, smart building design, OpenThread, Wireshark.</p>
+          <span class="badge required">MAT-REQ-019..026</span>
+        </a>
+        <a href="../modules/module4/index.html" class="card">
+          <span class="card-icon">M4</span>
+          <h3>Module 4 — Matter Embedded Development</h3>
+          <p>Matter SDK, ESP32/nRF, build process, custom clusters, firmware extension.</p>
+          <span class="badge required">MAT-REQ-012..015</span>
+        </a>
+        <a href="../modules/module3/index.html" class="card">
+          <span class="card-icon">M3</span>
+          <h3>Module 3 — Commissioning &amp; Interaction Model</h3>
+          <p>BLE commissioning, QR/Manual pairing, PASE/CASE, smart plug lab, CHIP Tool.</p>
+          <span class="badge required">MAT-REQ-007..011</span>
+        </a>
+        <a href="../modules/module2/index.html" class="card">
+          <span class="card-icon">M2</span>
+          <h3>Module 2 — Matter Architecture &amp; Device Model</h3>
+          <p>Smart lighting design, cluster hierarchy, transport layers, virtual ESP32.</p>
+          <span class="badge required">MAT-REQ-005..007</span>
+        </a>
+        <a href="../modules/module1/index.html" class="card">
+          <span class="card-icon">M1</span>
+          <h3>Module 1 — IoT Connectivity &amp; Matter</h3>
+          <p>Smart home evolution, CSA, Zigbee/BLE/Wi-Fi comparison, Matter SDK, Wireshark demo.</p>
+          <span class="badge required">MAT-REQ-001..004</span>
+        </a>
+        <a href="../modules/index.html" class="card">
+          <span class="card-icon">All</span>
+          <h3>All Training Modules</h3>
+          <p>Full module catalog and links to hands-on labs.</p>
+        </a>
+      </div>
     </section>
 
     <section>
@@ -123,16 +183,16 @@
           <tr><th>Lab</th><th>Topic</th><th>Req ID</th><th>Tools</th></tr>
         </thead>
         <tbody>
-          <tr><td>Lab 01</td><td>IoT connectivity &amp; Matter overview</td><td>MAT-REQ-001..004</td><td>VS Code, docs</td></tr>
-          <tr><td>Lab 02</td><td>Matter data model (Nodes, Clusters)</td><td>MAT-REQ-005..007</td><td>C/C++, VS Code</td></tr>
-          <tr><td>Lab 03</td><td>BLE/Wi-Fi commissioning (QR, Manual)</td><td>MAT-REQ-008..009</td><td>ESP-IDF, CHIP Tool</td></tr>
-          <tr><td>Lab 04</td><td>PASE/CASE secure sessions</td><td>MAT-REQ-010..011</td><td>OpenSSL, ESP-IDF</td></tr>
+          <tr><td>Lab 01</td><td>IoT connectivity &amp; Matter overview</td><td>MAT-REQ-001..004</td><td><a href="../modules/module1/index.html">Module 1</a>, <code>mtt_module1_lab</code></td></tr>
+          <tr><td>Lab 02</td><td>Matter data model (Nodes, Clusters)</td><td>MAT-REQ-005..007</td><td><a href="../modules/module2/index.html">Module 2</a>, <code>mtt_module2_lab</code></td></tr>
+          <tr><td>Lab 03</td><td>BLE/Wi-Fi commissioning (QR, Manual)</td><td>MAT-REQ-008..009</td><td><a href="../modules/module3/index.html">Module 3</a>, <code>mtt_module3_lab</code></td></tr>
+          <tr><td>Lab 04</td><td>PASE/CASE secure sessions</td><td>MAT-REQ-010..011</td><td><a href="../modules/module7/index.html">Module 7</a>, OpenSSL</td></tr>
           <tr><td>Lab 05</td><td>GPIO, sensors, actuators</td><td>MAT-REQ-016..018</td><td>ESP-IDF / Cloud VHW</td></tr>
-          <tr><td>Lab 06</td><td>Thread mesh &amp; IPv6</td><td>MAT-REQ-019..023</td><td>OpenThread, Nordic SDK</td></tr>
-          <tr><td>Lab 07</td><td>OTBR border router</td><td>MAT-REQ-024..026</td><td>Raspberry Pi / Cloud</td></tr>
-          <tr><td>Lab 08</td><td>Secure OTA firmware update</td><td>MAT-REQ-030..031</td><td>ESP-IDF, AWS/GCP OTA</td></tr>
-          <tr><td>Lab 09</td><td>Wireshark &amp; diagnostics</td><td>MAT-REQ-032..034</td><td>Wireshark, serial terminal</td></tr>
-          <tr><td>Lab 10</td><td>End-to-end Matter-over-Thread</td><td>MAT-REQ-035..038</td><td>All tools + Cloud</td></tr>
+          <tr><td>Lab 06</td><td>Thread mesh &amp; IPv6</td><td>MAT-REQ-019..023</td><td><a href="../modules/module5/index.html">Module 5</a>, <a href="../modules/module6/index.html">Module 6</a></td></tr>
+          <tr><td>Lab 07</td><td>OTBR border router</td><td>MAT-REQ-024..026</td><td><a href="../modules/module6/index.html">Module 6</a>, OpenThread CLI</td></tr>
+          <tr><td>Lab 08</td><td>Secure OTA firmware update</td><td>MAT-REQ-030..031</td><td><a href="../modules/module7/index.html">Module 7</a>, cloud OTA URL</td></tr>
+          <tr><td>Lab 09</td><td>Wireshark &amp; diagnostics</td><td>MAT-REQ-032..034</td><td><a href="../modules/module7/index.html">Module 7</a>, Wireshark, OpenThread sniffer</td></tr>
+          <tr><td>Lab 10</td><td>End-to-end Matter-over-Thread</td><td>MAT-REQ-035..038</td><td><a href="../modules/module8/index.html">Module 8</a>, <code>mtt_module8_lab</code>, Cloud</td></tr>
           <tr><td>Lab 11</td><td>Kafka telemetry (Java)</td><td>MAT-REQ-032</td><td>Kafka, Kubernetes</td></tr>
           <tr><td>Lab 12</td><td>Kafka clients (Go, C/C++)</td><td>MAT-REQ-018</td><td>Kafka, Terraform, CI/CD</td></tr>
         </tbody>
@@ -153,8 +213,8 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p class="copyright-notice">&copy; 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.</p>
-      <p class="author-notice">Author: Muhammad Samiullah (CTO)</p>
+      <p class="copyright-notice">&copy; 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.</p>
+      <p class="author-notice">Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd</p>
       <p>Matter &amp; Thread Protocol Training &mdash; MAT-REQ-001..038 &mdash; Tool IDs TOOL-001..020</p>
     </div>
   </footer>

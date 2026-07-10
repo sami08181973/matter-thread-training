@@ -1,0 +1,180 @@
+<!--
+  Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.
+  Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd">
+  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 2 — Matter Architecture &amp; Device Model | Embedded AI Design Labs Pvt Ltd</title>
+  <link rel="stylesheet" href="../../install/assets/style.css">
+  <link rel="stylesheet" href="../module1/assets/module1.css">
+  <link rel="stylesheet" href="assets/module2.css">
+</head>
+<body>
+  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design Labs Pvt Ltd</div>
+  <header class="site-header">
+    <div class="container">
+      <h1>Module 2: Matter Architecture &amp; Device Model</h1>
+      <p class="subtitle">Node · Endpoint · Cluster · Smart Lighting · Transport Layers · Virtual ESP32</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="../../install/index.html">Home</a> &rsaquo;
+    <a href="../index.html">Training Modules</a> &rsaquo; Module 2
+  </nav>
+
+  <main class="container">
+    <section class="module-hero m2">
+      <span class="req-tag">MAT-REQ-005</span>
+      <span class="req-tag">MAT-REQ-006</span>
+      <span class="req-tag">MAT-REQ-007</span>
+      <span class="req-tag">MAT-REQ-014</span>
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Experience <strong>Matter architecture</strong> usage — Node, Endpoint, Cluster hierarchy</li>
+        <li><strong>Identify components</strong> of Matter-enabled devices (attributes, commands, events)</li>
+        <li><strong>Design</strong> a Matter-enabled Smart Lighting System architecture</li>
+        <li>Select <strong>transport layers</strong> (BLE commissioning, Thread/Wi-Fi operational)</li>
+        <li>Run labs on <strong>virtual ESP32</strong> (cloud simulator) or physical ESP32 + esp-matter</li>
+      </ul>
+    </section>
+
+    <nav class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#datamodel">Matter Data Model</a></li>
+        <li><a href="#device-types">Device Types</a></li>
+        <li><a href="#transport">Transport Layers</a></li>
+        <li><a href="#smart-light">Smart Lighting Architecture</a></li>
+        <li><a href="#hierarchy-gui">Interactive Hierarchy GUI</a></li>
+        <li><a href="#light-gui">Smart Light Demo GUI</a></li>
+        <li><a href="#virtual-esp32">Virtual ESP32 / Physical ESP32</a></li>
+        <li><a href="#lab">Lab, Source Code &amp; Tests</a></li>
+      </ol>
+    </nav>
+
+    <section id="datamodel">
+      <h2>1. Matter Data Model</h2>
+      <p>Matter organizes every device as a hierarchical <strong>data model</strong>. Controllers interact through the <strong>Interaction Model</strong> (read, write, invoke, subscribe).</p>
+      <div class="arch-diagram-m2">
+        <div class="arch-box-m2"><strong>Node</strong><br><small>64-bit Node ID — one per device</small></div>
+        <div class="arch-arrow-m2">↓</div>
+        <div class="arch-box-m2"><strong>Endpoint(s)</strong><br><small>Logical device surfaces (light, plug, sensor)</small></div>
+        <div class="arch-arrow-m2">↓</div>
+        <div class="arch-box-m2"><strong>Cluster(s)</strong><br><small>On/Off 0x0006, Level Control 0x0008, …</small></div>
+        <div class="arch-arrow-m2">↓</div>
+        <div class="arch-box-m2"><strong>Attributes · Commands · Events</strong></div>
+      </div>
+    </section>
+
+    <section id="device-types">
+      <h2>2. Device Types (Smart Lighting)</h2>
+      <table class="data-table">
+        <thead><tr><th>Device Type ID</th><th>Name</th><th>Typical Clusters</th></tr></thead>
+        <tbody>
+          <tr><td>0x0100</td><td>On/Off Light</td><td>On/Off</td></tr>
+          <tr><td>0x0101</td><td><strong>Dimmable Light</strong> (lab default)</td><td>On/Off, Level Control</td></tr>
+          <tr><td>0x010C</td><td>Color Temperature Light</td><td>+ Color Control</td></tr>
+          <tr><td>0x010D</td><td>Extended Color Light</td><td>+ XY / HueSat</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="transport">
+      <h2>3. Transport Layer Selection</h2>
+      <p><strong>BLE</strong> is used for commissioning only. Operational traffic uses <strong>IPv6</strong> over Thread, Wi-Fi, or Ethernet (UDP port 5540).</p>
+      <div id="transport-picker" class="transport-picker"></div>
+      <p>Selected operational transport: <strong id="transport-choice">Thread</strong></p>
+    </section>
+
+    <section id="smart-light">
+      <h2>4. Smart Lighting System Design</h2>
+      <p>Training design: one <strong>Node</strong>, <strong>Endpoint 1</strong> as dimmable light, clusters <code>0x0006</code> + <code>0x0008</code>.</p>
+      <pre>Node 0xAABBCCDD00112233
+  Endpoint 1 — Dimmable Light (0x0101)
+    Cluster 0x0006 On/Off      → Attribute OnOff (bool)
+    Cluster 0x0008 Level Ctrl  → Attribute CurrentLevel (uint8)</pre>
+    </section>
+
+    <section id="hierarchy-gui">
+      <h2>5. Interactive Hierarchy Explorer</h2>
+      <div id="hierarchy-tree" class="hierarchy-tree" aria-label="Matter cluster hierarchy"></div>
+      <div class="component-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Kind</th><th>ID</th><th>Name</th><th>Parent</th><th>Role</th></tr></thead>
+          <tbody id="component-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="light-gui">
+      <h2>6. Smart Light Demo GUI</h2>
+      <p>Simulates Interaction Model — On/Off invoke and Level Control write (matches C lab).</p>
+      <div class="light-controls">
+        <div id="light-bulb" class="light-bulb" title="Virtual smart bulb"></div>
+        <p>OnOff: <strong id="onoff-label">Off</strong> · CurrentLevel: <strong id="level-label">0</strong></p>
+        <label>Level (0–254): <input type="range" id="level-slider" min="0" max="254" value="0"></label>
+        <p>
+          <button type="button" id="btn-on" class="badge">Invoke On</button>
+          <button type="button" id="btn-off" class="badge">Invoke Off</button>
+        </p>
+      </div>
+    </section>
+
+    <section id="virtual-esp32">
+      <h2>7. Virtual ESP32 vs Physical ESP32</h2>
+      <table class="data-table">
+        <thead><tr><th>Mode</th><th>Setup</th><th>Matter SDK</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Virtual (no board)</strong></td>
+            <td><code>docker compose up</code> or simulator :8080<br><code>MTT_DEVICE_ID=virtual-esp32-001</code></td>
+            <td>This repo C reference + <code>mtt_module2_lab</code></td>
+          </tr>
+          <tr>
+            <td><strong>Physical ESP32</strong></td>
+            <td>ESP-IDF + esp-matter, VS Code extension</td>
+            <td>Same cluster IDs mapped in firmware</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="lab" class="lab-steps">
+      <h2>8. Lab Exercise, Source Code &amp; Tests</h2>
+      <ol>
+        <li>Build: <code>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON</code></li>
+        <li>Run Module 2 lab: <code>./build/src/module2/mtt_module2_lab</code></li>
+        <li>Run tests: <code>ctest --test-dir build --output-on-failure</code></li>
+        <li>Start virtual ESP32: <code>cloud/scripts/run-kafka.ps1 -Detached</code></li>
+        <li>Compare console hierarchy with this page GUI</li>
+      </ol>
+      <div class="code-ref">
+        <strong>Source modules (C)</strong>
+        <ul>
+          <li><code>include/module2/matter_architecture_types.h</code></li>
+          <li><code>include/module2/smart_lighting_system.h</code> + <code>src/module2/smart_lighting_system.c</code></li>
+          <li><code>src/module2/matter_transport_select.c</code></li>
+          <li><code>src/module2/matter_architecture_walkthrough.c</code></li>
+          <li><code>src/module2/module2_lab_main.c</code></li>
+          <li><code>tests/test_module2_smart_lighting.c</code> — 3 test cases</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="copyright-notice">&copy; 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.</p>
+      <p class="author-notice">Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd</p>
+      <p><a href="../module1/index.html">Module 1</a> &mdash; <a href="../index.html">All Modules</a></p>
+    </div>
+  </footer>
+  <script src="assets/module2.js"></script>
+</body>
+</html>

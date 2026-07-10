@@ -1,0 +1,81 @@
+/* Module 7 — Security, OTA & Debugging — Embedded AI Design Labs Pvt Ltd */
+
+.module-hero.m7 {
+  border-left: 4px solid #c0392b;
+}
+
+.security-phases {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.phase-box {
+  flex: 1;
+  min-width: 200px;
+  padding: 1rem;
+  border-radius: 8px;
+  background: var(--surface-alt, #f4f6f8);
+}
+
+.phase-box.pase { border-top: 3px solid #3498db; }
+.phase-box.case { border-top: 3px solid #27ae60; }
+.phase-arrow { font-size: 1.5rem; color: #666; }
+
+.security-status {
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  background: #2c3e50;
+  color: #ecf0f1;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.session-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.session-box {
+  padding: 0.75rem;
+  border-radius: 6px;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.session-box.active {
+  background: #d4edda;
+  border-color: #28a745;
+}
+
+.ota-bar {
+  height: 12px;
+  background: #e9ecef;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+.ota-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #27ae60, #2ecc71);
+  transition: width 0.4s ease;
+}
+
+.debug-console {
+  font-family: monospace;
+  font-size: 0.85rem;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 1rem;
+  border-radius: 6px;
+  min-height: 120px;
+  white-space: pre-wrap;
+}

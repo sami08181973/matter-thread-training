@@ -1,0 +1,158 @@
+<!--
+  Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.
+  Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd">
+  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 8 — Capstone: Matter-over-Thread Smart Home | Embedded AI Design Labs Pvt Ltd</title>
+  <link rel="stylesheet" href="../../install/assets/style.css">
+  <link rel="stylesheet" href="../module1/assets/module1.css">
+  <link rel="stylesheet" href="assets/module8.css">
+</head>
+<body>
+  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design Labs Pvt Ltd</div>
+  <header class="site-header">
+    <div class="container">
+      <h1>Module 8: Capstone — Matter-over-Thread Smart Home</h1>
+      <p class="subtitle">E2E Integration · Multi-endpoint · OTBR · Controller · Testing &amp; Validation</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="../../install/index.html">Home</a> &rsaquo;
+    <a href="../index.html">Training Modules</a> &rsaquo; Module 8
+  </nav>
+
+  <main class="container">
+    <section class="module-hero m8">
+      <span class="req-tag">MAT-REQ-035</span>
+      <span class="req-tag">MAT-REQ-036</span>
+      <span class="req-tag">MAT-REQ-037</span>
+      <span class="req-tag">MAT-REQ-038</span>
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li><strong>Design</strong> an integrated smart home with Light, Plug, and Environmental Sensor</li>
+        <li>Integrate <strong>Thread mesh</strong> and <strong>Raspberry Pi OTBR</strong> border router</li>
+        <li>Commission devices with a <strong>Matter Controller</strong> (CHIP Tool / cloud sim)</li>
+        <li>Perform <strong>end-to-end testing</strong> and interoperability validation</li>
+        <li>Deploy via <strong>cloud virtual hardware</strong> (ESP32/nRF sim) without physical boards</li>
+      </ul>
+    </section>
+
+    <nav class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#overview">Project Overview</a></li>
+        <li><a href="#devices">Multi-endpoint Devices</a></li>
+        <li><a href="#thread">Thread &amp; OTBR</a></li>
+        <li><a href="#controller">Matter Controller</a></li>
+        <li><a href="#e2e">E2E Testing</a></li>
+        <li><a href="#lab-gui">Interactive Lab GUI</a></li>
+        <li><a href="#lab">Lab, Source Code &amp; Tests</a></li>
+      </ol>
+    </nav>
+
+    <section id="overview">
+      <h2>1. Capstone Project Overview</h2>
+      <p>Production-ready Matter-over-Thread smart home automation integrating Modules 1–7 into a single validated solution.</p>
+      <div class="capstone-stack">
+        <div class="stack-layer">Matter Controller (CHIP Tool / Mobile)</div>
+        <div class="stack-arrow">↓ CASE · UDP :5540</div>
+        <div class="stack-layer">OTBR — Raspberry Pi (eth0 ⇄ wpan0)</div>
+        <div class="stack-arrow">↓ Thread IPv6 fd00::/64</div>
+        <div class="stack-devices">
+          <span>Smart Light</span><span>Smart Plug</span><span>Env Sensor</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="devices">
+      <h2>2. Multi-endpoint Devices</h2>
+      <table class="data-table">
+        <thead><tr><th>Device</th><th>Node ID</th><th>Clusters</th><th>Module</th></tr></thead>
+        <tbody>
+          <tr><td>Smart Light</td><td>0xAABBCCDD00112201</td><td>On/Off, Level Control</td><td>M2</td></tr>
+          <tr><td>Smart Plug</td><td>0xAABBCCDD00112202</td><td>On/Off</td><td>M3</td></tr>
+          <tr><td>Environmental Sensor</td><td>0xAABBCCDD00112203</td><td>Temperature Measurement</td><td>M8</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="thread">
+      <h2>3. Thread Network &amp; Border Router</h2>
+      <p>Form <code>MatterIoT-Mesh</code>, join all devices, start OTBR with NAT64 and DNS-SD.</p>
+      <pre>capstone_smart_home_start_thread()
+  → matter_thread_network_create_iot_mesh()
+  → thread_otbr_operations_lab_run()</pre>
+    </section>
+
+    <section id="controller">
+      <h2>4. Matter Controller</h2>
+      <p>Secure commissioning (PASE → CASE) for each device, then operational control.</p>
+      <pre>capstone_controller_commission_all()
+capstone_controller_set_light(home, true)
+capstone_controller_set_plug(home, true)
+capstone_controller_read_sensor(home, &amp;temp)</pre>
+    </section>
+
+    <section id="e2e">
+      <h2>5. End-to-End Testing &amp; Validation</h2>
+      <ul>
+        <li><code>capstone_e2e_validate()</code> — MAT-REQ-036</li>
+        <li><code>capstone_interop_validate()</code> — MAT-REQ-038</li>
+        <li><code>capstone_production_checklist_run()</code> — MAT-REQ-037</li>
+        <li>Wireshark: <code>udp.port == 5540</code>, OpenThread sniffer</li>
+      </ul>
+    </section>
+
+    <section id="lab-gui">
+      <h2>6. Interactive Lab GUI</h2>
+      <div id="capstone-status" class="capstone-status">Capstone: Not started</div>
+      <div class="device-panel" id="device-panel"></div>
+      <p>
+        <button type="button" id="btn-init-home" class="badge">Init Smart Home</button>
+        <button type="button" id="btn-start-thread" class="badge">Start Thread + OTBR</button>
+        <button type="button" id="btn-commission" class="badge">Commission All</button>
+        <button type="button" id="btn-e2e" class="badge">Run E2E Test</button>
+      </p>
+      <div id="capstone-console" class="capstone-console">&gt; Capstone lab console ready</div>
+    </section>
+
+    <section id="lab" class="lab-steps">
+      <h2>7. Lab Exercise, Source Code &amp; Tests</h2>
+      <ol>
+        <li>Build: <code>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON</code></li>
+        <li>Run capstone lab: <code>.\build\src\module8\mtt_module8_lab.exe</code></li>
+        <li>Reference app: <code>.\build\src\mtt_reference_app.exe</code></li>
+        <li>Tests: <code>ctest --test-dir build --output-on-failure</code></li>
+        <li>Cloud: <code>cloud\scripts\run-kafka.ps1 -Detached</code></li>
+      </ol>
+      <div class="code-ref">
+        <strong>Source modules (C)</strong>
+        <ul>
+          <li><code>include/module8/capstone_smart_home.h</code></li>
+          <li><code>src/module8/capstone_controller.c</code></li>
+          <li><code>src/module8/capstone_e2e_validation.c</code></li>
+          <li><code>src/module8/capstone_env_sensor.c</code></li>
+          <li><code>src/main/mtt_reference_app.c</code> — parallel MAT-REQ-037 path</li>
+          <li><code>tests/test_module8_capstone.c</code> — 3 test cases</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="copyright-notice">&copy; 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.</p>
+      <p class="author-notice">Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd</p>
+      <p><a href="../module7/index.html">Module 7</a> &mdash; <a href="../index.html">All Modules</a></p>
+    </div>
+  </footer>
+  <script src="assets/module8.js"></script>
+</body>
+</html>

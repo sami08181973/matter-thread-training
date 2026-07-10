@@ -1,0 +1,95 @@
+/* Module 4 — Embedded AI Design Labs Pvt Ltd */
+
+.module-hero.m4 {
+  background: linear-gradient(135deg, #c2410c 0%, #7c2d12 100%);
+}
+
+.sdk-stack {
+  font-family: ui-monospace, monospace;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1.25rem;
+  border-radius: 8px;
+  line-height: 1.9;
+  font-size: 0.9rem;
+}
+
+.sdk-stack .layer-app { color: #38bdf8; }
+.sdk-stack .layer-cluster { color: #a78bfa; }
+.sdk-stack .layer-transport { color: #34d399; }
+.sdk-stack .layer-hal { color: #fbbf24; }
+
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.platform-card {
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.platform-card.selected {
+  border-color: #c2410c;
+  background: #fff7ed;
+}
+
+.platform-card h4 { margin-bottom: 0.5rem; }
+.platform-card code { font-size: 0.8rem; }
+
+.build-pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.build-step {
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+}
+
+.build-step.done {
+  background: #c2410c;
+  color: #fff;
+  border-color: #9a3412;
+}
+
+.custom-cluster-gui {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.counter-display {
+  font-family: ui-monospace, monospace;
+  font-size: 2.5rem;
+  color: #c2410c;
+  margin: 1rem 0;
+}
+
+.cluster-tree {
+  text-align: left;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+.cluster-tree .custom { color: #fb923c; }

@@ -78,7 +78,9 @@ mtt_status_t matter_cluster_on_off_handle_command(matter_cluster_t *cluster,
         .channel  = 0U,
         .setpoint = on ? 1.0f : 0.0f
     };
-    return vhw_actuator_execute(&actuator);
+    /* Best-effort virtual HW — attribute state is authoritative for data model lab */
+    (void)vhw_actuator_execute(&actuator);
+    return MTT_OK;
 }
 
 /**

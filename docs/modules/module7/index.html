@@ -1,0 +1,184 @@
+<!--
+  Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.
+  Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd">
+  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 7 — Security, OTA &amp; Debugging | Embedded AI Design Labs Pvt Ltd</title>
+  <link rel="stylesheet" href="../../install/assets/style.css">
+  <link rel="stylesheet" href="../module1/assets/module1.css">
+  <link rel="stylesheet" href="assets/module7.css">
+</head>
+<body>
+  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design Labs Pvt Ltd</div>
+  <header class="site-header">
+    <div class="container">
+      <h1>Module 7: Security, OTA &amp; Debugging</h1>
+      <p class="subtitle">PASE/CASE · Certificates · Secure OTA · Wireshark · OpenThread Sniffer · Cloud VHW</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="../../install/index.html">Home</a> &rsaquo;
+    <a href="../index.html">Training Modules</a> &rsaquo; Module 7
+  </nav>
+
+  <main class="container">
+    <section class="module-hero m7">
+      <span class="req-tag">MAT-REQ-010</span>
+      <span class="req-tag">MAT-REQ-011</span>
+      <span class="req-tag">MAT-REQ-027</span>
+      <span class="req-tag">MAT-REQ-029</span>
+      <span class="req-tag">MAT-REQ-030</span>
+      <span class="req-tag">MAT-REQ-032</span>
+      <span class="req-tag">MAT-REQ-033</span>
+      <span class="req-tag">MAT-REQ-034</span>
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Understand the <strong>Matter security model</strong> — PASE, CASE, certificates, ACL</li>
+        <li>Run <strong>secure commissioning</strong> and encrypted operational communication</li>
+        <li>Deploy <strong>OTA firmware updates</strong> with SHA-256 integrity verification</li>
+        <li>Use <strong>Wireshark</strong> and <strong>OpenThread sniffer</strong> for packet analysis</li>
+        <li><strong>Diagnose</strong> commissioning, Thread, session, and OTA failures</li>
+      </ul>
+    </section>
+
+    <nav class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#security-model">Matter Security Model</a></li>
+        <li><a href="#certificates">Certificates &amp; Authentication</a></li>
+        <li><a href="#secure-comm">Secure Communication</a></li>
+        <li><a href="#ota">OTA Workflow</a></li>
+        <li><a href="#debugging">Debugging Techniques</a></li>
+        <li><a href="#sniffer">Wireshark &amp; Sniffer</a></li>
+        <li><a href="#lab-gui">Interactive Lab GUI</a></li>
+        <li><a href="#lab">Lab, Source Code &amp; Tests</a></li>
+      </ol>
+    </nav>
+
+    <section id="security-model">
+      <h2>1. Matter Security Model</h2>
+      <p>Zero-trust design: every operational message is authenticated and encrypted.</p>
+      <div class="security-phases">
+        <div class="phase-box pase">
+          <h4>Commissioning — PASE</h4>
+          <p>Password-Authenticated Session Establishment (SPAKE2+ / setup PIN)</p>
+        </div>
+        <div class="phase-arrow">→</div>
+        <div class="phase-box case">
+          <h4>Operational — CASE</h4>
+          <p>Certificate-Authenticated Session Establishment (X.509 NOC chain)</p>
+        </div>
+      </div>
+      <pre>matter_security_pase_establish() → matter_commission_complete()
+matter_security_case_establish() → matter_security_encrypt()</pre>
+    </section>
+
+    <section id="certificates">
+      <h2>2. Certificates &amp; PKI</h2>
+      <table class="data-table">
+        <thead><tr><th>Cert</th><th>Role</th><th>Training API</th></tr></thead>
+        <tbody>
+          <tr><td>PAA</td><td>Product Attestation Authority (root)</td><td>ca_cert_pem</td></tr>
+          <tr><td>PAI</td><td>Intermediate attestation</td><td>verify_cert_chain()</td></tr>
+          <tr><td>DAC</td><td>Device Attestation Certificate</td><td>device_cert_pem</td></tr>
+          <tr><td>NOC</td><td>Node Operational Certificate</td><td>CASE session</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="secure-comm">
+      <h2>3. Secure Communication</h2>
+      <p>After CASE, Matter messages use AES-CCM on UDP port 5540 over Thread IPv6 (fd00::/64).</p>
+    </section>
+
+    <section id="ota">
+      <h2>4. Secure OTA Workflow</h2>
+      <ol>
+        <li>QueryProvider — discover image on OTA Provider</li>
+        <li>Download — stream from cloud URL (<code>http://localhost:8080/ota/firmware.bin</code>)</li>
+        <li>Verify — SHA-256 integrity (MAT-REQ-031)</li>
+        <li>Apply — bank swap / reboot</li>
+      </ol>
+    </section>
+
+    <section id="debugging">
+      <h2>5. Debugging &amp; Troubleshooting</h2>
+      <ul>
+        <li><code>matter_diag_dump_network_state()</code> — network snapshot</li>
+        <li><code>matter_comm_failure_diagnose()</code> — guided failure checklist</li>
+        <li>Serial logs via <code>MTT_LOG</code> levels</li>
+      </ul>
+    </section>
+
+    <section id="sniffer">
+      <h2>6. Wireshark &amp; OpenThread Sniffer</h2>
+      <table class="data-table">
+        <thead><tr><th>Filter</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>udp.port == 5540</code></td><td>Matter operational traffic</td></tr>
+          <tr><td><code>thread.mle</code></td><td>Thread MLE attach/routing</td></tr>
+          <tr><td><code>btle</code></td><td>BLE commissioning</td></tr>
+          <tr><td><code>ipv6 &amp;&amp; thread</code></td><td>Thread IPv6 frames</td></tr>
+        </tbody>
+      </table>
+      <p>Cloud lab: run without physical boards — capture replay from simulator logs at <code>localhost:8080</code>.</p>
+    </section>
+
+    <section id="lab-gui">
+      <h2>7. Interactive Lab GUI</h2>
+      <div id="security-status" class="security-status">Phase: Idle</div>
+      <div class="session-panel">
+        <div class="session-box" id="pase-box">PASE: not established</div>
+        <div class="session-box" id="case-box">CASE: not established</div>
+      </div>
+      <p>
+        <button type="button" id="btn-secure-commission" class="badge">Secure Commission</button>
+        <button type="button" id="btn-encrypt" class="badge">Encrypt Message</button>
+        <button type="button" id="btn-ota" class="badge">Deploy OTA</button>
+        <button type="button" id="btn-diagnose" class="badge">Diagnose Failure</button>
+      </p>
+      <div id="ota-progress" class="ota-bar" aria-label="OTA progress"><div id="ota-fill" class="ota-fill"></div></div>
+      <div id="debug-console" class="debug-console">&gt; Module 7 debug console ready</div>
+    </section>
+
+    <section id="lab" class="lab-steps">
+      <h2>8. Lab Exercise, Source Code &amp; Tests</h2>
+      <ol>
+        <li>Build: <code>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON</code></li>
+        <li>Run Module 7 lab: <code>.\build\src\module7\mtt_module7_lab.exe</code></li>
+        <li>Run tests: <code>ctest --test-dir build --output-on-failure</code></li>
+        <li>Cloud VHW: <code>cloud\scripts\run-kafka.ps1 -Detached</code></li>
+        <li>Wireshark demo: <code>python tools/module1_wireshark_demo.py --demo</code></li>
+      </ol>
+      <div class="code-ref">
+        <strong>Source modules (C)</strong>
+        <ul>
+          <li><code>include/module7/matter_secure_commissioning_lab.h</code></li>
+          <li><code>src/module7/matter_ota_workflow.c</code></li>
+          <li><code>src/module7/matter_comm_failure_diagnosis.c</code></li>
+          <li><code>src/security/matter_security.c</code> — PASE/CASE, encrypt</li>
+          <li><code>src/ota/matter_ota.c</code> — OTA state machine</li>
+          <li><code>src/diagnostics/matter_diagnostics.c</code> — troubleshooting</li>
+          <li><code>tests/test_module7_security_ota.c</code> — 3 test cases</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="copyright-notice">&copy; 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.</p>
+      <p class="author-notice">Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd</p>
+      <p><a href="../module6/index.html">Module 6</a> &mdash; <a href="../index.html">All Modules</a></p>
+    </div>
+  </footer>
+  <script src="assets/module7.js"></script>
+</body>
+</html>

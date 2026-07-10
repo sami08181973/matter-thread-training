@@ -1,0 +1,90 @@
+/* Module 5 — Embedded AI Design Labs Pvt Ltd */
+
+.module-hero.m5 {
+  background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+}
+
+.mesh-topology {
+  font-family: ui-monospace, monospace;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1.25rem;
+  border-radius: 8px;
+  line-height: 1.9;
+  font-size: 0.85rem;
+  margin: 1rem 0;
+}
+
+.mesh-topology .leader { color: #fbbf24; }
+.mesh-topology .router { color: #38bdf8; }
+.mesh-topology .reed { color: #a78bfa; }
+.mesh-topology .end { color: #34d399; }
+.mesh-topology .offline { color: #64748b; text-decoration: line-through; }
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.role-card {
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fff;
+}
+
+.role-card h4 { margin-bottom: 0.5rem; }
+.role-card.leader { border-color: #fbbf24; background: #fffbeb; }
+.role-card.router { border-color: #38bdf8; background: #eff6ff; }
+.role-card.reed { border-color: #a78bfa; background: #f5f3ff; }
+.role-card.end { border-color: #34d399; background: #ecfdf5; }
+
+.topology-gui {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+.filter-list {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.filter-list .expr { color: #38bdf8; }
+
+.ping-result {
+  font-family: ui-monospace, monospace;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #eff6ff;
+  border-radius: 6px;
+}
+
+.arch-diagram-m5 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 1.5rem 0;
+}
+
+.arch-box-m5 {
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  min-width: 280px;
+}
+
+.arch-arrow-m5 { color: #64748b; font-size: 1.2rem; }

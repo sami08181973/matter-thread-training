@@ -1,0 +1,126 @@
+/* Module 1 supplemental styles — Embedded AI Design Labs Pvt Ltd */
+
+.module-hero {
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+  color: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.module-hero .req-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  margin-right: 0.5rem;
+}
+
+.arch-diagram {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+.arch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+
+.arch-box {
+  background: #fff;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  min-width: 120px;
+  font-size: 0.9rem;
+}
+
+.arch-box.matter { border-color: #0f766e; background: #ecfdf5; font-weight: 600; }
+.arch-box.ble { border-color: #7c3aed; background: #f5f3ff; }
+.arch-box.dev { border-color: #64748b; font-size: 0.8rem; }
+.arch-arrow { font-size: 1.2rem; color: var(--muted); }
+
+.sdk-stack { display: flex; flex-direction: column; gap: 0.5rem; }
+.sdk-layer {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border-left: 4px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.sdk-idx {
+  background: var(--primary);
+  color: #fff;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.score-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+.score-card .value { font-size: 2rem; font-weight: 700; color: var(--primary); }
+
+.ws-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.ws-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+.ws-req { font-size: 0.75rem; color: var(--muted); }
+.ws-filter {
+  display: block;
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 0.5rem;
+  border-radius: 4px;
+  margin: 0.5rem 0;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.ws-filter.copied { background: var(--success); color: #fff; }
+
+.lab-steps ol { margin-left: 1.5rem; }
+.lab-steps li { margin: 0.5rem 0; }
+
+.code-ref {
+  background: #f1f5f9;
+  border-left: 4px solid #0f766e;
+  padding: 1rem;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.compare-highlight { background: #ecfdf5; }

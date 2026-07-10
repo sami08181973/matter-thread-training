@@ -1,0 +1,155 @@
+<!--
+  Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.
+  Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd">
+  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 5 — Thread Protocol Fundamentals | Embedded AI Design Labs Pvt Ltd</title>
+  <link rel="stylesheet" href="../../install/assets/style.css">
+  <link rel="stylesheet" href="../module1/assets/module1.css">
+  <link rel="stylesheet" href="assets/module5.css">
+</head>
+<body>
+  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design Labs Pvt Ltd</div>
+  <header class="site-header">
+    <div class="container">
+      <h1>Module 5: Thread Protocol Fundamentals</h1>
+      <p class="subtitle">IPv6 Mesh · Roles · OTBR · OpenThread · Smart Building · Packet Analyzer</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="../../install/index.html">Home</a> &rsaquo;
+    <a href="../index.html">Training Modules</a> &rsaquo; Module 5
+  </nav>
+
+  <main class="container">
+    <section class="module-hero m5">
+      <span class="req-tag">MAT-REQ-019</span>
+      <span class="req-tag">MAT-REQ-020</span>
+      <span class="req-tag">MAT-REQ-022</span>
+      <span class="req-tag">MAT-REQ-024</span>
+      <span class="req-tag">MAT-REQ-026</span>
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Understand <strong>Thread architecture</strong> and IPv6 mesh networking</li>
+        <li>Explore <strong>Leader / Router / REED / End Device</strong> roles</li>
+        <li>Design a <strong>resilient mesh</strong> for smart building devices</li>
+        <li>Use <strong>OpenThread</strong>, <strong>OTBR</strong>, and <strong>Wireshark</strong> packet analysis</li>
+      </ul>
+    </section>
+
+    <nav class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#overview">Thread Overview</a></li>
+        <li><a href="#ipv6">IPv6 Mesh Networking</a></li>
+        <li><a href="#roles">Device Roles</a></li>
+        <li><a href="#otbr">OTBR &amp; OpenThread</a></li>
+        <li><a href="#smart-building">Smart Building Mesh Design</a></li>
+        <li><a href="#topology-gui">Interactive Topology GUI</a></li>
+        <li><a href="#analyzer">Packet Analyzer</a></li>
+        <li><a href="#lab">Lab, Source Code &amp; Tests</a></li>
+      </ol>
+    </nav>
+
+    <section id="overview">
+      <h2>1. Thread Overview</h2>
+      <p>Thread is an <strong>IPv6-based low-power mesh</strong> protocol (IEEE 802.15.4). Matter-over-Thread uses Thread as the operational transport layer.</p>
+      <div class="arch-diagram-m5">
+        <div class="arch-box-m5"><strong>Matter Application</strong><br><small>Clusters over UDP :5540</small></div>
+        <div class="arch-arrow-m5">↓</div>
+        <div class="arch-box-m5"><strong>IPv6 / 6LoWPAN</strong><br><small>Mesh-local fd00::/64</small></div>
+        <div class="arch-arrow-m5">↓</div>
+        <div class="arch-box-m5"><strong>OpenThread (MLE + MAC)</strong><br><small>Self-healing mesh routing</small></div>
+        <div class="arch-arrow-m5">↓</div>
+        <div class="arch-box-m5"><strong>IEEE 802.15.4 Radio</strong></div>
+      </div>
+    </section>
+
+    <section id="ipv6">
+      <h2>2. IPv6 Mesh Networking</h2>
+      <p>Thread devices receive <strong>mesh-local IPv6</strong> addresses. Routers forward datagrams; border routers (OTBR) connect to Wi-Fi/Ethernet backbone.</p>
+    </section>
+
+    <section id="roles">
+      <h2>3. Thread Device Roles</h2>
+      <div class="role-grid">
+        <div class="role-card leader"><h4>Leader</h4><p>Manages partition, assigns router IDs</p></div>
+        <div class="role-card router"><h4>Router</h4><p>Forwards packets, serves children</p></div>
+        <div class="role-card reed"><h4>REED</h4><p>Router-eligible end device</p></div>
+        <div class="role-card end"><h4>End Device</h4><p>Sleepy host, lowest power</p></div>
+      </div>
+    </section>
+
+    <section id="otbr">
+      <h2>4. OpenThread Border Router (OTBR)</h2>
+      <p>OTBR on Raspberry Pi routes between <code>eth0</code> (backbone) and <code>wpan0</code> (Thread). Training API: <code>thread_otbr.c</code>.</p>
+    </section>
+
+    <section id="smart-building">
+      <h2>5. Smart Building Mesh Design</h2>
+      <p>Resilient topology: OTBR gateway → Leader → Floor routers → REED relays → End devices (lights, sensors, plugs).</p>
+      <pre>OTBR-Gateway (Router)
+  └── Floor-Leader (Leader)
+        ├── Router-Floor2 → REED-Corridor → Light-Office-A
+        │                 └── Sensor-Lobby
+        └── Router-Floor3 → Plug-Kitchen</pre>
+    </section>
+
+    <section id="topology-gui">
+      <h2>6. Interactive Topology GUI</h2>
+      <div class="topology-gui">
+        <div id="mesh-topology" class="mesh-topology" aria-label="Thread mesh topology"></div>
+        <p>
+          <button type="button" id="btn-failover" class="badge">Simulate Router Failover</button>
+          <button type="button" id="btn-ping" class="badge">Thread Ping</button>
+        </p>
+        <div id="ping-result" class="ping-result">Click Thread Ping to run diagnostic</div>
+      </div>
+    </section>
+
+    <section id="analyzer">
+      <h2>7. Packet Analyzer (Wireshark)</h2>
+      <div id="filter-list" class="filter-list"></div>
+      <p>Run: <code>python tools/module1_wireshark_demo.py --demo</code></p>
+    </section>
+
+    <section id="lab" class="lab-steps">
+      <h2>8. Lab Exercise, Source Code &amp; Tests</h2>
+      <ol>
+        <li>Build: <code>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON</code></li>
+        <li>Run Module 5 lab: <code>./build/src/module5/mtt_module5_lab</code></li>
+        <li>Run tests: <code>ctest --test-dir build --output-on-failure</code></li>
+        <li>Cloud VHW: <code>cloud/scripts/run-kafka.ps1 -Detached</code></li>
+        <li>Capture: Wireshark with <code>thread.mle</code> filter</li>
+      </ol>
+      <div class="code-ref">
+        <strong>Source modules (C)</strong>
+        <ul>
+          <li><code>include/module5/smart_building_mesh.h</code></li>
+          <li><code>src/module5/thread_topology_lab.c</code></li>
+          <li><code>src/module5/thread_routing_lab.c</code></li>
+          <li><code>src/thread/thread_network.c</code> + <code>thread_otbr.c</code></li>
+          <li><code>src/module5/thread_packet_analyzer.c</code></li>
+          <li><code>tests/test_module5_thread_mesh.c</code> — 3 test cases</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="copyright-notice">&copy; 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.</p>
+      <p class="author-notice">Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd</p>
+      <p><a href="../module4/index.html">Module 4</a> &mdash; <a href="../index.html">All Modules</a></p>
+    </div>
+  </footer>
+  <script src="assets/module5.js"></script>
+</body>
+</html>

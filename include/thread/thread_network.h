@@ -23,6 +23,10 @@ extern "C" {
 #define THREAD_EXTENDED_PAN_ID    8U
 #define THREAD_NETWORK_KEY_LEN    16U
 #define THREAD_IPV6_ADDR_LEN      16U
+#define THREAD_MAX_JOINED_DEVICES 12U
+
+/** Thread realm-local multicast — All Thread Nodes (ff02::fd) */
+#define THREAD_MCAST_ALL_NODES_BYTE15  0xFDU
 
 typedef enum {
     THREAD_ROLE_DISABLED   = 0,
@@ -49,13 +53,25 @@ typedef struct {
     uint16_t             child_count;
 } thread_device_status_t;
 
+typedef struct {
+    uint8_t              eui64[8];
+    thread_device_role_t role;
+    uint8_t              ipv6[THREAD_IPV6_ADDR_LEN];
+    bool                 active;
+} thread_joined_device_t;
+
 mtt_status_t thread_network_init(const thread_network_config_t *cfg);
 mtt_status_t thread_network_start(void);
 mtt_status_t thread_network_stop(void);
 mtt_status_t thread_network_set_role(thread_device_role_t role);
 mtt_status_t thread_network_get_status(thread_device_status_t *status);
+mtt_status_t thread_network_join_device(const uint8_t *eui64, thread_device_role_t role);
+size_t       thread_network_get_joined_count(void);
 mtt_status_t thread_network_send(const uint8_t *dest_ipv6, const uint8_t *data, size_t len);
+mtt_status_t thread_network_send_multicast(const uint8_t *group_ipv6,
+                                           const uint8_t *data, size_t len);
 mtt_status_t thread_network_diag_ping(const uint8_t *dest_ipv6, uint32_t *rtt_ms);
+mtt_status_t thread_network_get_packet_counts(uint32_t *tx_count, uint32_t *rx_count);
 
 #ifdef __cplusplus
 }

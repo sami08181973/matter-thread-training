@@ -43,6 +43,15 @@ Step-by-step setup for all mandatory tools — open in browser:
 
 ```
 docs/install/index.html          ← Start here
+docs/modules/module1/index.html  ← Module 1: IoT Connectivity & Matter
+docs/modules/module2/index.html  ← Module 2: Architecture & Smart Lighting
+docs/modules/module3/index.html  ← Module 3: Commissioning & Interaction Model
+docs/modules/module4/index.html  ← Module 4: Embedded Development & Custom Clusters
+docs/modules/module5/index.html  ← Module 5: Thread Protocol Fundamentals
+docs/modules/module6/index.html  ← Module 6: Thread Network Formation & Communication
+docs/modules/module7/index.html  ← Module 7: Security, OTA & Debugging
+docs/modules/module8/index.html  ← Module 8: Capstone Smart Home Solution
+docs/modules/index.html          ← Training module catalog
 docs/install/vscode.html         ← VS Code (TOOL-001)
 docs/install/esp-idf.html        ← ESP-IDF (TOOL-003)
 docs/install/nordic-sdk.html     ← Nordic SDK (TOOL-004, TOOL-017)
@@ -61,6 +70,20 @@ See **[docs/KAFKA_K8S_CI.md](docs/KAFKA_K8S_CI.md)** and **[.github/SECRETS.md](
 ```bash
 # Local Kafka lab
 cd cloud && docker compose -f docker-compose.kafka.yml --profile kafka-clients up --build
+```
+
+```powershell
+# Windows (auto-configures Docker PATH)
+cd cloud\scripts
+.\run-kafka.ps1 -Detached
+```
+
+### Windows one-time setup (Docker PATH)
+
+After installing Docker Desktop, run once — no manual PATH editing:
+
+```powershell
+.\scripts\ensure-docker-path.ps1
 ```
 
 ## Quick Start

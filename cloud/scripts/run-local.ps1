@@ -11,8 +11,9 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-# Fix run-local.ps1 path
 $Root = Resolve-Path (Join-Path $PSScriptRoot "..\..")
+. (Join-Path $Root "scripts\ensure-docker-path.ps1")
+Add-DockerToPath | Out-Null
 
 Set-Location "$Root\cloud"
 

@@ -54,3 +54,12 @@ add_executable(mtt_reference_app
 target_link_libraries(mtt_reference_app PRIVATE mtt_core)
 
 install(TARGETS mtt_reference_app RUNTIME DESTINATION bin)
+
+add_subdirectory(module1)
+add_subdirectory(module2)
+add_subdirectory(module3)
+add_subdirectory(module4)
+add_subdirectory(module5)
+add_subdirectory(module6)
+add_subdirectory(module7)
+add_subdirectory(module8)

@@ -1,0 +1,172 @@
+<!--
+  Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.
+  Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd">
+  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4 — Matter Embedded Development | Embedded AI Design Labs Pvt Ltd</title>
+  <link rel="stylesheet" href="../../install/assets/style.css">
+  <link rel="stylesheet" href="../module1/assets/module1.css">
+  <link rel="stylesheet" href="assets/module4.css">
+</head>
+<body>
+  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design Labs Pvt Ltd</div>
+  <header class="site-header">
+    <div class="container">
+      <h1>Module 4: Matter Embedded Development</h1>
+      <p class="subtitle">Matter SDK · ESP32 / nRF · Build Process · Custom Clusters · VS Code</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="../../install/index.html">Home</a> &rsaquo;
+    <a href="../index.html">Training Modules</a> &rsaquo; Module 4
+  </nav>
+
+  <main class="container">
+    <section class="module-hero m4">
+      <span class="req-tag">MAT-REQ-012</span>
+      <span class="req-tag">MAT-REQ-013</span>
+      <span class="req-tag">MAT-REQ-014</span>
+      <span class="req-tag">MAT-REQ-015</span>
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Understand <strong>Matter SDK structure</strong> and firmware component layers</li>
+        <li>Compare <strong>ESP32 (ESP-IDF)</strong> and <strong>nRF52840 (Nordic SDK)</strong> platforms</li>
+        <li>Follow the <strong>firmware build process</strong> in VS Code</li>
+        <li><strong>Create custom clusters</strong> and extend a Matter application</li>
+      </ul>
+    </section>
+
+    <nav class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#sdk">Matter SDK Structure</a></li>
+        <li><a href="#firmware">Firmware Components</a></li>
+        <li><a href="#platforms">ESP32 &amp; nRF Platforms</a></li>
+        <li><a href="#build">Build Process</a></li>
+        <li><a href="#custom">Custom Clusters</a></li>
+        <li><a href="#platform-gui">Platform Picker GUI</a></li>
+        <li><a href="#custom-gui">Custom Cluster Demo</a></li>
+        <li><a href="#lab">Lab, Source Code &amp; Tests</a></li>
+      </ol>
+    </nav>
+
+    <section id="sdk">
+      <h2>1. Matter SDK Structure</h2>
+      <p>The Matter SDK stacks application logic on clusters, interaction model, secure transport, and RTOS/HAL.</p>
+      <div id="sdk-stack" class="sdk-stack" aria-label="Matter SDK layers"></div>
+      <p>SDKs: <strong>esp-matter</strong> (Espressif), <strong>connectedhomeip</strong> (CHIP), <strong>nRF Connect SDK</strong> (Nordic).</p>
+    </section>
+
+    <section id="firmware">
+      <h2>2. Firmware Components</h2>
+      <table class="data-table">
+        <thead><tr><th>Component</th><th>ESP32</th><th>nRF52840</th><th>Training Repo</th></tr></thead>
+        <tbody>
+          <tr><td>Radio / PHY</td><td>esp_wifi / esp_bt</td><td>802.15.4 SoftDevice</td><td><code>src/thread/</code></td></tr>
+          <tr><td>RTOS</td><td>FreeRTOS</td><td>Zephyr</td><td>—</td></tr>
+          <tr><td>Matter Stack</td><td>esp-matter</td><td>Matter over Zephyr</td><td><code>src/matter/</code></td></tr>
+          <tr><td>Data Model</td><td>Endpoints / ZAP</td><td>Cluster codegen</td><td><code>matter_data_model.c</code></td></tr>
+          <tr><td>Application</td><td>app_main.c</td><td>src/main.c</td><td><code>mtt_reference_app.c</code></td></tr>
+          <tr><td>Peripherals</td><td>driver/gpio</td><td>nrfx / devicetree</td><td><code>src/virtual_hw/</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="platforms">
+      <h2>3. ESP32 &amp; nRF Platforms</h2>
+      <table class="data-table">
+        <thead><tr><th>Platform</th><th>SDK</th><th>Primary Transport</th><th>VS Code Extension</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ESP32-C3</strong></td><td>ESP-IDF + esp-matter</td><td>Wi-Fi / BLE commissioning</td><td><code>espressif.esp-idf-extension</code></td></tr>
+          <tr><td><strong>nRF52840 DK</strong></td><td>nRF Connect SDK</td><td>Thread (802.15.4)</td><td><code>nordic-semiconductor.nrf-connect</code></td></tr>
+          <tr><td><strong>Cloud Virtual</strong></td><td>MTT portable C</td><td>HTTP simulator</td><td>C/C++ extension</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="build">
+      <h2>4. Build Process</h2>
+      <pre># ESP32 (esp-matter light example)
+idf.py set-target esp32c3
+idf.py build flash monitor
+
+# Nordic (Matter light switch)
+west build -b nrf52840dk_nrf52840
+west flash
+
+# Cloud training lab (no board)
+cmake -B build -G Ninja -DMTT_ENABLE_TESTS=ON
+cmake --build build</pre>
+    </section>
+
+    <section id="custom">
+      <h2>5. Custom Clusters (MAT-REQ-015)</h2>
+      <p>Extend a Matter sample with a <strong>vendor cluster</strong> <code>0xFFF1FC00</code>:</p>
+      <ul>
+        <li><strong>Attribute:</strong> TrainingCounter (uint32)</li>
+        <li><strong>Command:</strong> ResetCounter (invoke)</li>
+        <li><strong>Event:</strong> CounterRollover (on UINT32_MAX wrap)</li>
+      </ul>
+      <p>Implementation: <code>matter_cluster_custom.c</code> + <code>matter_custom_capability.c</code></p>
+    </section>
+
+    <section id="platform-gui">
+      <h2>6. Platform &amp; Build GUI</h2>
+      <div id="platform-grid" class="platform-grid"></div>
+      <div id="build-pipeline" class="build-pipeline" aria-label="Build steps"></div>
+      <p><button type="button" id="btn-build" class="badge">Run Build Pipeline</button></p>
+    </section>
+
+    <section id="custom-gui">
+      <h2>7. Custom Cluster Demo GUI</h2>
+      <div class="custom-cluster-gui">
+        <p>TrainingCounter attribute</p>
+        <div id="counter-value" class="counter-display">0</div>
+        <p>
+          <button type="button" id="btn-increment" class="badge">Increment (app logic)</button>
+          <button type="button" id="btn-reset" class="badge">Invoke ResetCounter</button>
+        </p>
+        <div id="cluster-tree" class="cluster-tree"></div>
+      </div>
+    </section>
+
+    <section id="lab" class="lab-steps">
+      <h2>8. Lab Exercise, Source Code &amp; Tests</h2>
+      <ol>
+        <li>Install <a href="../../install/esp-idf.html">ESP-IDF</a> or <a href="../../install/nordic-sdk.html">Nordic SDK</a> (optional for physical boards)</li>
+        <li>Build: <code>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON</code></li>
+        <li>Run Module 4 lab: <code>./build/src/module4/mtt_module4_lab</code></li>
+        <li>Run tests: <code>ctest --test-dir build --output-on-failure</code></li>
+        <li>Extend app: study <code>matter_extended_app_enable_custom_capability()</code></li>
+      </ol>
+      <div class="code-ref">
+        <strong>Source modules (C)</strong>
+        <ul>
+          <li><code>include/module4/matter_extended_app.h</code></li>
+          <li><code>src/module4/matter_custom_capability.c</code></li>
+          <li><code>src/module4/matter_platform_map.c</code></li>
+          <li><code>src/module4/matter_build_config.c</code></li>
+          <li><code>src/matter/matter_cluster_custom.c</code></li>
+          <li><code>tests/test_module4_custom_cluster.c</code> — 3 test cases</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="copyright-notice">&copy; 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.</p>
+      <p class="author-notice">Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd</p>
+      <p><a href="../module3/index.html">Module 3</a> &mdash; <a href="../index.html">All Modules</a></p>
+    </div>
+  </footer>
+  <script src="assets/module4.js"></script>
+</body>
+</html>

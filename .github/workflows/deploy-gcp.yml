@@ -18,7 +18,7 @@ on:
           - apply
           - destroy
   push:
-    branches: [main]
+    branches: [main, master]
     paths:
       - 'terraform/gcp-gke/**'
       - 'k8s/**'

@@ -65,6 +65,14 @@ docker compose -f docker-compose.kafka.yml up --build
 docker compose -f docker-compose.kafka.yml --profile kafka-clients up --build
 ```
 
+**Windows:** Docker Desktop installs CLI tools outside the default PATH. Run once from the repo root (no manual PATH editing):
+
+```powershell
+.\scripts\ensure-docker-path.ps1
+cd cloud\scripts
+.\run-kafka.ps1 -Detached
+```
+
 ## Kubernetes
 
 ```bash

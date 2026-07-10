@@ -1,0 +1,192 @@
+<!--
+  Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.
+  Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd">
+  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 3 — Matter Commissioning &amp; Interaction Model | Embedded AI Design Labs Pvt Ltd</title>
+  <link rel="stylesheet" href="../../install/assets/style.css">
+  <link rel="stylesheet" href="../module1/assets/module1.css">
+  <link rel="stylesheet" href="assets/module3.css">
+</head>
+<body>
+  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design Labs Pvt Ltd</div>
+  <header class="site-header">
+    <div class="container">
+      <h1>Module 3: Matter Commissioning &amp; Interaction Model</h1>
+      <p class="subtitle">BLE Commissioning · QR/Manual · PASE/CASE · Commands · Attributes · Smart Plug</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="../../install/index.html">Home</a> &rsaquo;
+    <a href="../index.html">Training Modules</a> &rsaquo; Module 3
+  </nav>
+
+  <main class="container">
+    <section class="module-hero m3">
+      <span class="req-tag">MAT-REQ-007</span>
+      <span class="req-tag">MAT-REQ-008</span>
+      <span class="req-tag">MAT-REQ-009</span>
+      <span class="req-tag">MAT-REQ-010</span>
+      <span class="req-tag">MAT-REQ-011</span>
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li>Perform the <strong>commissioning workflow</strong> — BLE discovery, QR/Manual pairing, PASE/CASE</li>
+        <li>Analyze the <strong>Interaction Model</strong> — Read, Write, Invoke, Subscribe</li>
+        <li>Commission a <strong>Matter Smart Plug</strong> into a smart home ecosystem</li>
+        <li>Use <strong>CHIP Tool</strong>, mobile controller, or <strong>cloud virtual ESP32</strong></li>
+      </ul>
+    </section>
+
+    <nav class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#ble">BLE Commissioning &amp; Discovery</a></li>
+        <li><a href="#qr">QR Code &amp; Manual Pairing</a></li>
+        <li><a href="#security">Secure Session Establishment</a></li>
+        <li><a href="#interaction">Interaction Model</a></li>
+        <li><a href="#commission-gui">Commissioning GUI</a></li>
+        <li><a href="#plug-gui">Smart Plug Demo</a></li>
+        <li><a href="#virtual">Virtual ESP32 / CHIP Tool</a></li>
+        <li><a href="#lab">Lab, Source Code &amp; Tests</a></li>
+      </ol>
+    </nav>
+
+    <section id="ble">
+      <h2>1. BLE Commissioning &amp; Device Discovery</h2>
+      <p>Matter devices advertise over <strong>BLE</strong> during the commissioning window. The controller discovers the device by <strong>discriminator</strong>, vendor ID, and product ID before establishing a secure PASE session.</p>
+      <pre>Controller (CHIP Tool / Mobile)  ──BLE scan──►  ESP32 / Virtual Device
+       │                                              │
+       └── Match discriminator 3840, VID 0xFFF1 ──────┘</pre>
+    </section>
+
+    <section id="qr">
+      <h2>2. QR Code &amp; Manual Pairing Flow</h2>
+      <div class="qr-panel">
+        <div class="qr-box">
+          <div class="qr-placeholder" aria-hidden="true"></div>
+          <strong>QR Code Payload</strong>
+          <p id="qr-payload" class="manual-code" style="font-size:0.75rem;word-break:break-all;"></p>
+        </div>
+        <div class="qr-box">
+          <strong>Manual Pairing Code</strong>
+          <p id="manual-code" class="manual-code"></p>
+          <small>11-digit code for controllers without camera</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="security">
+      <h2>3. Secure Session Establishment</h2>
+      <table class="data-table">
+        <thead><tr><th>Session</th><th>When</th><th>Mechanism</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PASE</strong></td><td>Commissioning</td><td>SPAKE2+ with setup PIN from QR/Manual</td></tr>
+          <tr><td><strong>CASE</strong></td><td>Operational</td><td>X.509 mutual certificate authentication</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="interaction">
+      <h2>4. Interaction Model — Commands, Attributes &amp; Events</h2>
+      <table class="data-table">
+        <thead><tr><th>Action</th><th>Target</th><th>Smart Plug Example</th></tr></thead>
+        <tbody>
+          <tr><td>Read</td><td>Attribute</td><td>Read OnOff (0x0000) on cluster 0x0006</td></tr>
+          <tr><td>Write</td><td>Attribute</td><td>Write writable attributes (if supported)</td></tr>
+          <tr><td>Invoke</td><td>Command</td><td>On (0x0001) / Off (0x0000) on On/Off cluster</td></tr>
+          <tr><td>Subscribe</td><td>Attribute reports</td><td>Receive OnOff state change notifications</td></tr>
+        </tbody>
+      </table>
+      <p>Smart Plug device type: <strong>On/Off Plug-in Unit (0x010A)</strong> — Endpoint 1, cluster On/Off 0x0006.</p>
+    </section>
+
+    <section id="commission-gui">
+      <h2>5. Interactive Commissioning GUI</h2>
+      <p>Select controller and run the commissioning state machine (matches C lab <code>matter_pairing_flow</code>).</p>
+      <div id="controller-picker" class="controller-picker">
+        <button type="button" class="controller-btn selected" data-id="chip">CHIP Tool</button>
+        <button type="button" class="controller-btn" data-id="mobile">Mobile Controller</button>
+        <button type="button" class="controller-btn" data-id="cloud">Cloud Virtual</button>
+      </div>
+      <div id="commission-flow" class="commission-flow" aria-label="Commissioning phases"></div>
+      <p><button type="button" id="btn-commission" class="badge">Start Commissioning</button></p>
+    </section>
+
+    <section id="plug-gui">
+      <h2>6. Smart Plug Demo GUI</h2>
+      <p>Post-commission cluster communication — invoke On/Off and read attribute state.</p>
+      <div class="plug-controls">
+        <div id="plug-icon" class="plug-icon" title="Virtual smart plug">🔌</div>
+        <p>OnOff: <strong id="plug-state">Off</strong></p>
+        <p>
+          <button type="button" id="btn-plug-on" class="badge">Invoke On</button>
+          <button type="button" id="btn-plug-off" class="badge">Invoke Off</button>
+        </p>
+        <div id="interaction-log" class="interaction-log" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="virtual">
+      <h2>7. Virtual ESP32, CHIP Tool &amp; Physical ESP32</h2>
+      <table class="data-table">
+        <thead><tr><th>Mode</th><th>Commissioning</th><th>Command</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Cloud Virtual (no board)</strong></td>
+            <td><code>mtt_module3_lab</code> + simulator :8080</td>
+            <td><code>cloud/scripts/run-kafka.ps1 -Detached</code></td>
+          </tr>
+          <tr>
+            <td><strong>CHIP Tool</strong></td>
+            <td><code>python tools/commission_sim.py</code></td>
+            <td>QR/Manual + PASE parity with C API</td>
+          </tr>
+          <tr>
+            <td><strong>Physical ESP32</strong></td>
+            <td>esp-matter + ESP-IDF commissioning</td>
+            <td>Same cluster IDs in firmware</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="lab" class="lab-steps">
+      <h2>8. Lab Exercise, Source Code &amp; Tests</h2>
+      <ol>
+        <li>Build: <code>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON</code></li>
+        <li>Run Module 3 lab: <code>./build/src/module3/mtt_module3_lab</code></li>
+        <li>Run tests: <code>ctest --test-dir build --output-on-failure</code></li>
+        <li>CHIP Tool sim: <code>python tools/commission_sim.py</code></li>
+        <li>Compare console output with this page GUI</li>
+      </ol>
+      <div class="code-ref">
+        <strong>Source modules (C)</strong>
+        <ul>
+          <li><code>include/module3/matter_commissioning_types.h</code></li>
+          <li><code>include/module3/matter_pairing_flow.h</code> + <code>src/module3/matter_pairing_flow.c</code></li>
+          <li><code>include/module3/smart_plug_system.h</code> + <code>src/module3/smart_plug_system.c</code></li>
+          <li><code>src/module3/matter_interaction_lab.c</code></li>
+          <li><code>src/module3/module3_lab_main.c</code></li>
+          <li><code>tests/test_module3_commissioning.c</code> — 3 test cases</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="copyright-notice">&copy; 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.</p>
+      <p class="author-notice">Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd</p>
+      <p><a href="../module2/index.html">Module 2</a> &mdash; <a href="../index.html">All Modules</a></p>
+    </div>
+  </footer>
+  <script src="assets/module3.js"></script>
+</body>
+</html>

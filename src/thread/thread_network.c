@@ -20,8 +20,11 @@ static struct {
     bool                    running;
     thread_network_config_t cfg;
     thread_device_status_t  status;
+    thread_joined_device_t  joined[THREAD_MAX_JOINED_DEVICES];
+    size_t                  joined_count;
     uint32_t                tx_count;
     uint32_t                rx_count;
+    uint32_t                mcast_count;
 } s_thread;
 
 /**
@@ -156,6 +159,51 @@ mtt_status_t thread_network_get_status(thread_device_status_t *status)
 }
 
 /**
+ * @brief   Join a device to the active Thread network partition
+ *
+ * @param[in] eui64  8-byte IEEE EUI-64 of joining device
+ * @param[in] role   Thread role after attach (MLE)
+ *
+ * @return  MTT_OK on success
+ *
+ * @req     MAT-REQ-020, MAT-REQ-023
+ */
+mtt_status_t thread_network_join_device(const uint8_t *eui64, thread_device_role_t role)
+{
+    if (!s_thread.running || eui64 == NULL ||
+        s_thread.joined_count >= THREAD_MAX_JOINED_DEVICES) {
+        return MTT_ERR_INVALID_ARG;
+    }
+
+    thread_joined_device_t *dev = &s_thread.joined[s_thread.joined_count];
+    memset(dev, 0, sizeof(*dev));
+    memcpy(dev->eui64, eui64, 8U);
+    dev->role   = role;
+    dev->active = true;
+
+    dev->ipv6[0]  = 0xFDU;
+    dev->ipv6[1]  = 0x00U;
+    dev->ipv6[15] = (uint8_t)(0x10U + s_thread.joined_count);
+
+    s_thread.joined_count++;
+
+    MTT_LOG(MTT_LOG_INFO, "MAT-REQ-023",
+            "Device joined Thread network (role=%d total=%u)",
+            (int)role, (unsigned)s_thread.joined_count);
+    return MTT_OK;
+}
+
+/**
+ * @brief   Get count of devices joined to network
+ *
+ * @return  Number of joined devices
+ */
+size_t thread_network_get_joined_count(void)
+{
+    return s_thread.joined_count;
+}
+
+/**
  * @brief   Send IPv6 datagram over Thread mesh to destination
  *
  * @param[in] dest_ipv6  16-byte IPv6 destination address
@@ -179,6 +227,33 @@ mtt_status_t thread_network_send(const uint8_t *dest_ipv6, const uint8_t *data, 
 }
 
 /**
+ * @brief   Send IPv6 multicast datagram on Thread mesh
+ *
+ * @param[in] group_ipv6  16-byte multicast group address (e.g. ff02::fd)
+ * @param[in] data        Payload bytes
+ * @param[in] len         Payload length
+ *
+ * @return  MTT_OK on success
+ *
+ * @req     MAT-REQ-021, MAT-REQ-025
+ */
+mtt_status_t thread_network_send_multicast(const uint8_t *group_ipv6,
+                                           const uint8_t *data, size_t len)
+{
+    if (!s_thread.running || group_ipv6 == NULL || data == NULL || len == 0U) {
+        return MTT_ERR_INVALID_ARG;
+    }
+
+    ++s_thread.mcast_count;
+    ++s_thread.tx_count;
+    MTT_LOG(MTT_LOG_INFO, "MAT-REQ-025",
+            "Thread multicast TX %u bytes to ff%02x::...%02x (receivers=%u)",
+            (unsigned)len, group_ipv6[1], group_ipv6[15],
+            (unsigned)s_thread.joined_count);
+    return MTT_OK;
+}
+
+/**
  * @brief   Perform Thread network diagnostic ping (ICMPv6 echo)
  *
  * @param[in]  dest_ipv6  Destination IPv6 address
@@ -197,5 +272,26 @@ mtt_status_t thread_network_diag_ping(const uint8_t *dest_ipv6, uint32_t *rtt_ms
     *rtt_ms = 12U + (uint32_t)(time(NULL) % 20U);
     ++s_thread.rx_count;
     MTT_LOG(MTT_LOG_INFO, "MAT-REQ-026", "Thread ping RTT=%u ms", *rtt_ms);
+    return MTT_OK;
+}
+
+/**
+ * @brief   Get Thread TX/RX packet counters for diagnostics
+ *
+ * @param[out] tx_count  Transmitted packets (unicast + multicast)
+ * @param[out] rx_count  Received / ping responses
+ *
+ * @return  MTT_OK on success
+ *
+ * @req     MAT-REQ-026
+ */
+mtt_status_t thread_network_get_packet_counts(uint32_t *tx_count, uint32_t *rx_count)
+{
+    if (tx_count == NULL || rx_count == NULL) {
+        return MTT_ERR_INVALID_ARG;
+    }
+
+    *tx_count = s_thread.tx_count;
+    *rx_count = s_thread.rx_count;
     return MTT_OK;
 }

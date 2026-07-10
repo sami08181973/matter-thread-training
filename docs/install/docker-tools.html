@@ -1,19 +1,19 @@
 <!--
-  Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
-  Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+  Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.
+  Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd">
-  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design labs Pvt Ltd">
+  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd">
+  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Install Docker &amp; Build Tools — Matter/Thread Training</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design labs Pvt Ltd</div>
+  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design Labs Pvt Ltd</div>
   <header class="site-header">
     <div class="container">
       <h1>Install Docker &amp; Build Tools</h1>
@@ -94,6 +94,9 @@ brew install openssl</pre>
           <li>Install → Settings → General → <strong>Use WSL 2 based engine</strong></li>
           <li>Settings → Resources → WSL Integration → Enable Ubuntu</li>
           <li>Restart Docker Desktop</li>
+          <li>From the repo root, configure PATH automatically:
+            <pre>.\scripts\ensure-docker-path.ps1</pre>
+          </li>
         </ol>
       </div>
 
@@ -116,7 +119,13 @@ sudo usermod -aG docker $USER
       <div class="step">
         <span class="step-number">3</span>
         <h3>Run Cloud Lab</h3>
-        <pre>cd matter-thread-training/cloud
+        <pre># Windows (recommended)
+cd matter-thread-training\cloud\scripts
+.\run-local.ps1
+.\run-kafka.ps1 -Detached
+
+# Linux/macOS
+cd matter-thread-training/cloud
 docker compose up --build
 
 # With Kafka:
@@ -157,8 +166,8 @@ ctest --test-dir build --output-on-failure</pre>
 
   <footer class="site-footer">
     <div class="container">
-      <p class="copyright-notice">&copy; 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.</p>
-      <p class="author-notice">Author: Muhammad Samiullah (CTO)</p>
+      <p class="copyright-notice">&copy; 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.</p>
+      <p class="author-notice">Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd</p>
       <p><a href="index.html">← Back to Setup Home</a></p>
     </div>
   </footer>

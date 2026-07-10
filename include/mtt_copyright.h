@@ -10,10 +10,10 @@
 #define MTT_COPYRIGHT_H
 
 #define MTT_COPYRIGHT_STRING \
-    "Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved."
+    "Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved."
 #define MTT_AUTHOR_STRING \
-    "Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd"
+    "Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd"
 #define MTT_COMPANY_STRING \
-    "Embedded AI Design labs Pvt Ltd"
+    "Embedded AI Design Labs Pvt Ltd"
 
 #endif /* MTT_COPYRIGHT_H */

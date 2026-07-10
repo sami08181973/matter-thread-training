@@ -1,0 +1,84 @@
+/* Module 8 Capstone — Embedded AI Design Labs Pvt Ltd */
+
+.module-hero.m8 {
+  border-left: 4px solid #8e44ad;
+}
+
+.capstone-stack {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.stack-layer {
+  padding: 1rem;
+  background: var(--surface-alt, #f4f6f8);
+  border-radius: 8px;
+  margin: 0.5rem auto;
+  max-width: 480px;
+  font-weight: 600;
+}
+
+.stack-arrow {
+  color: #666;
+  margin: 0.25rem 0;
+}
+
+.stack-devices {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.stack-devices span {
+  padding: 0.5rem 1rem;
+  background: #d4edda;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.capstone-status {
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  background: #4a235a;
+  color: #f5eef8;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+.device-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.device-panel .device-card {
+  padding: 0.75rem;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #ddd;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.device-panel .device-card.active {
+  border-color: #8e44ad;
+  background: #f5eef8;
+}
+
+.capstone-console {
+  font-family: monospace;
+  font-size: 0.85rem;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 1rem;
+  border-radius: 6px;
+  min-height: 140px;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .device-panel { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,164 @@
+<!--
+  Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.
+  Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd">
+  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 6 — Thread Network Formation &amp; Communication | Embedded AI Design Labs Pvt Ltd</title>
+  <link rel="stylesheet" href="../../install/assets/style.css">
+  <link rel="stylesheet" href="../module1/assets/module1.css">
+  <link rel="stylesheet" href="assets/module6.css">
+</head>
+<body>
+  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design Labs Pvt Ltd</div>
+  <header class="site-header">
+    <div class="container">
+      <h1>Module 6: Thread Network Formation &amp; Communication</h1>
+      <p class="subtitle">Network Creation · Device Join · OTBR · IPv6 · Unicast/Multicast · OpenThread CLI</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="../../install/index.html">Home</a> &rsaquo;
+    <a href="../index.html">Training Modules</a> &rsaquo; Module 6
+  </nav>
+
+  <main class="container">
+    <section class="module-hero m6">
+      <span class="req-tag">MAT-REQ-020</span>
+      <span class="req-tag">MAT-REQ-021</span>
+      <span class="req-tag">MAT-REQ-023</span>
+      <span class="req-tag">MAT-REQ-024</span>
+      <span class="req-tag">MAT-REQ-025</span>
+      <span class="req-tag">MAT-REQ-026</span>
+      <h2>Learning Objectives</h2>
+      <ul>
+        <li><strong>Create</strong> Thread networks and join Matter IoT devices</li>
+        <li>Configure <strong>Border Router (OTBR)</strong> operation</li>
+        <li>Analyze <strong>IPv6 addressing</strong> and routing</li>
+        <li>Run <strong>unicast &amp; multicast</strong> communication labs</li>
+        <li>Troubleshoot mesh with <strong>OpenThread CLI</strong> and <strong>Wireshark</strong></li>
+      </ul>
+    </section>
+
+    <nav class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#creation">Network Creation</a></li>
+        <li><a href="#joining">Device Joining</a></li>
+        <li><a href="#otbr">Border Router</a></li>
+        <li><a href="#addressing">IPv6 Addressing</a></li>
+        <li><a href="#communication">Unicast &amp; Multicast</a></li>
+        <li><a href="#matter-iot">Matter IoT Mesh</a></li>
+        <li><a href="#lab-gui">Interactive Lab GUI</a></li>
+        <li><a href="#lab">Lab, Source Code &amp; Tests</a></li>
+      </ol>
+    </nav>
+
+    <section id="creation">
+      <h2>1. Thread Network Creation</h2>
+      <p>Form a partition with PAN ID, channel, network key, and network name. Leader is elected via MLE.</p>
+      <pre>thread_network_formation_create() → thread_network_formation_start()
+PAN 0x1177 | Channel 22 | MatterIoT-Mesh</pre>
+    </section>
+
+    <section id="joining">
+      <h2>2. Device Joining</h2>
+      <p>Devices attach through MLE Parent Request/Response and receive mesh-local IPv6 addresses.</p>
+    </section>
+
+    <section id="otbr">
+      <h2>3. Border Router (Raspberry Pi OTBR)</h2>
+      <div class="otbr-diagram">
+        <div class="otbr-box"><strong>Wi-Fi / Ethernet</strong><br><small>eth0 backbone</small></div>
+        <span class="otbr-arrow">⇄</span>
+        <div class="otbr-box"><strong>OTBR</strong><br><small>NAT64, DNS-SD</small></div>
+        <span class="otbr-arrow">⇄</span>
+        <div class="otbr-box"><strong>Thread Mesh</strong><br><small>wpan0 fd00::/64</small></div>
+      </div>
+    </section>
+
+    <section id="addressing">
+      <h2>4. IPv6 Addressing</h2>
+      <table class="data-table">
+        <thead><tr><th>Scope</th><th>Prefix</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td>Mesh-Local</td><td>fd00::/64</td><td>Device unicast (Matter UDP :5540)</td></tr>
+          <tr><td>Link-Local</td><td>fe80::/64</td><td>Neighbor link</td></tr>
+          <tr><td>Multicast</td><td>ff02::fd</td><td>All Thread Nodes</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="communication">
+      <h2>5. Unicast &amp; Multicast Communication</h2>
+      <div class="comm-panel">
+        <div class="comm-box unicast">
+          <h4>Unicast</h4>
+          <p>Point-to-point IPv6 to fd00::/64 device address. Matter operational traffic on UDP port 5540.</p>
+        </div>
+        <div class="comm-box multicast">
+          <h4>Multicast</h4>
+          <p>ff02::fd reaches all Thread nodes — discovery and group notifications.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="matter-iot">
+      <h2>6. Matter IoT Devices on Thread</h2>
+      <p>Connect smart lights, plugs, and sensors commissioned via Matter (Module 3) onto the Thread mesh (Module 6).</p>
+    </section>
+
+    <section id="lab-gui">
+      <h2>7. Interactive Lab GUI</h2>
+      <div id="network-status" class="network-status">Network not formed</div>
+      <p>
+        <button type="button" id="btn-form-network" class="badge">Form Network</button>
+        <button type="button" id="btn-join-devices" class="badge">Join Matter Devices</button>
+      </p>
+      <div id="device-list" class="device-list" aria-label="Joined devices"></div>
+      <p>
+        <button type="button" id="btn-unicast" class="badge">Unicast Ping</button>
+        <button type="button" id="btn-multicast" class="badge">Multicast ff02::fd</button>
+      </p>
+      <div id="cli-console" class="cli-console">&gt; OpenThread CLI ready</div>
+    </section>
+
+    <section id="lab" class="lab-steps">
+      <h2>8. Lab Exercise, Source Code &amp; Tests</h2>
+      <ol>
+        <li>Build: <code>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON</code></li>
+        <li>Run Module 6 lab: <code>./build/src/module6/mtt_module6_lab</code></li>
+        <li>Run tests: <code>ctest --test-dir build --output-on-failure</code></li>
+        <li>Cloud VHW: <code>cloud/scripts/run-kafka.ps1 -Detached</code></li>
+        <li>Wireshark: filter <code>thread.mle</code> or <code>ipv6 &amp;&amp; thread</code></li>
+      </ol>
+      <div class="code-ref">
+        <strong>Source modules (C)</strong>
+        <ul>
+          <li><code>include/module6/matter_thread_network.h</code></li>
+          <li><code>src/module6/thread_network_formation.c</code></li>
+          <li><code>src/module6/thread_communication_lab.c</code></li>
+          <li><code>src/module6/thread_otbr_operations.c</code></li>
+          <li><code>src/thread/thread_network.c</code> — join, multicast APIs</li>
+          <li><code>tests/test_module6_thread_network.c</code> — 3 test cases</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="copyright-notice">&copy; 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.</p>
+      <p class="author-notice">Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd</p>
+      <p><a href="../module5/index.html">Module 5</a> &mdash; <a href="../index.html">All Modules</a></p>
+    </div>
+  </footer>
+  <script src="assets/module6.js"></script>
+</body>
+</html>

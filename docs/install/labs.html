@@ -1,19 +1,19 @@
 <!--
-  Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
-  Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+  Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.
+  Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd
 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd">
-  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design labs Pvt Ltd">
+  <meta name="author" content="Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd">
+  <meta name="copyright" content="Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mandatory Lab Exercises — Matter/Thread Training</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design labs Pvt Ltd</div>
+  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design Labs Pvt Ltd</div>
   <header class="site-header">
     <div class="container">
       <h1>Mandatory Hands-On Lab Exercises</h1>
@@ -30,6 +30,339 @@
       <strong>Before starting:</strong> Complete all <a href="index.html">installation guides</a>
       (VS Code, ESP-IDF or Nordic SDK, Docker, and one cloud provider).
     </div>
+
+    <section>
+      <h2>Module 1 — Introduction to IoT Connectivity &amp; Matter</h2>
+      <p>Presentation, interactive GUI, Matter SDK mapping, and Wireshark demo.
+        See <a href="../modules/module1/index.html"><strong>Module 1 HTML lab</strong></a>.</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab M1-1</strong></td>
+            <td>Run <code>mtt_module1_lab</code> — multi-vendor ecosystem analysis</td>
+            <td>Interop, fragmentation scoring</td>
+            <td>MAT-REQ-001, 004</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M1-2</strong></td>
+            <td>Compare Matter vs Zigbee, BLE, Wi-Fi (console + HTML table)</td>
+            <td>Protocol landscape</td>
+            <td>MAT-REQ-002</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M1-3</strong></td>
+            <td>Map Matter SDK layers to repo modules</td>
+            <td>CSA ecosystem, SDK stack</td>
+            <td>MAT-REQ-003</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M1-4</strong></td>
+            <td>Wireshark filter demo — commissioning &amp; operational capture</td>
+            <td>Wireshark, packet analysis</td>
+            <td>MAT-REQ-033</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON &amp;&amp; cmake --build build
+./build/src/module1/mtt_module1_lab
+python tools/module1_wireshark_demo.py --demo</pre>
+    </section>
+
+    <section>
+      <h2>Module 2 — Matter Architecture &amp; Smart Lighting</h2>
+      <p>Node/Endpoint/Cluster hierarchy, attribute model, transport selection, smart lighting design.
+        See <a href="../modules/module2/index.html"><strong>Module 2 HTML lab</strong></a>.</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab M2-1</strong></td>
+            <td>Architecture walkthrough — identify Node, Endpoint, Cluster, Attribute</td>
+            <td>Data model hierarchy</td>
+            <td>MAT-REQ-005</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M2-2</strong></td>
+            <td>Design Smart Lighting System with <code>smart_lighting_system_design()</code></td>
+            <td>Device types, clusters</td>
+            <td>MAT-REQ-006, 014</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M2-3</strong></td>
+            <td>Transport selection — Thread vs Wi-Fi for product profile</td>
+            <td>Transport layers</td>
+            <td>MAT-REQ-007</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M2-4</strong></td>
+            <td>Run unit tests + virtual ESP32 GPIO connect</td>
+            <td>VS Code, cloud VHW</td>
+            <td>MAT-REQ-037</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/src/module2/mtt_module2_lab</pre>
+    </section>
+
+    <section>
+      <h2>Module 3 — Matter Commissioning &amp; Interaction Model</h2>
+      <p>BLE commissioning, QR/Manual pairing, PASE/CASE sessions, smart plug commissioning, interaction model.
+        See <a href="../modules/module3/index.html"><strong>Module 3 HTML lab</strong></a>.</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab M3-1</strong></td>
+            <td>BLE device discovery + QR/Manual pairing payload generation</td>
+            <td>Commissioning workflow</td>
+            <td>MAT-REQ-008, 009</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M3-2</strong></td>
+            <td>PASE and CASE secure session establishment</td>
+            <td>Secure commissioning</td>
+            <td>MAT-REQ-010, 011</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M3-3</strong></td>
+            <td>Commission Smart Plug — <code>matter_pairing_flow_commission_qr()</code></td>
+            <td>Ecosystem integration</td>
+            <td>MAT-REQ-008</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M3-4</strong></td>
+            <td>Interaction Model — invoke, read, subscribe on commissioned plug</td>
+            <td>Cluster communication</td>
+            <td>MAT-REQ-007</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/src/module3/mtt_module3_lab
+python tools/commission_sim.py</pre>
+    </section>
+
+    <section>
+      <h2>Module 4 — Matter Embedded Development</h2>
+      <p>Matter SDK structure, ESP32/nRF platforms, build process, custom clusters, firmware extension.
+        See <a href="../modules/module4/index.html"><strong>Module 4 HTML lab</strong></a>.</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab M4-1</strong></td>
+            <td>Map Matter SDK layers to firmware components (ESP32 vs nRF)</td>
+            <td>SDK structure</td>
+            <td>MAT-REQ-003, 012</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M4-2</strong></td>
+            <td>Simulate build pipeline — idf.py / west / CMake</td>
+            <td>Build process, VS Code</td>
+            <td>MAT-REQ-013</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M4-3</strong></td>
+            <td>Extend app with <code>matter_extended_app_enable_custom_capability()</code></td>
+            <td>Custom clusters</td>
+            <td>MAT-REQ-015</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M4-4</strong></td>
+            <td>Run unit tests + optional ESP-IDF / Nordic flash</td>
+            <td>Firmware customization</td>
+            <td>MAT-REQ-014, 015</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/src/module4/mtt_module4_lab</pre>
+    </section>
+
+    <section>
+      <h2>Module 5 — Thread Protocol Fundamentals</h2>
+      <p>Thread overview, IPv6 mesh, roles, OTBR, smart building mesh design, packet analyzer.
+        See <a href="../modules/module5/index.html"><strong>Module 5 HTML lab</strong></a>.</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab M5-1</strong></td>
+            <td>Thread architecture walkthrough — roles and IPv6 mesh</td>
+            <td>Thread fundamentals</td>
+            <td>MAT-REQ-019, 021</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M5-2</strong></td>
+            <td>Explore mesh topology — Leader/Router/REED/End Device</td>
+            <td>Topology, routing</td>
+            <td>MAT-REQ-020, 022</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M5-3</strong></td>
+            <td>Design smart building mesh — <code>smart_building_mesh_design()</code></td>
+            <td>Resilient mesh design</td>
+            <td>MAT-REQ-023, 035</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M5-4</strong></td>
+            <td>OTBR routing + Wireshark Thread filters + cloud VHW</td>
+            <td>OTBR, packet analysis</td>
+            <td>MAT-REQ-024, 026</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/src/module5/mtt_module5_lab
+python tools/module1_wireshark_demo.py --demo</pre>
+    </section>
+
+    <section>
+      <h2>Module 6 — Thread Network Formation &amp; Communication</h2>
+      <p>Network creation, device joining, OTBR, IPv6 addressing, unicast/multicast, Matter IoT mesh.
+        See <a href="../modules/module6/index.html"><strong>Module 6 HTML lab</strong></a>.</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab M6-1</strong></td>
+            <td>Form Thread network — <code>matter_thread_network_create_iot_mesh()</code></td>
+            <td>Network creation</td>
+            <td>MAT-REQ-020, 023</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M6-2</strong></td>
+            <td>Join Matter IoT devices — MLE attach simulation</td>
+            <td>Device joining</td>
+            <td>MAT-REQ-023</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M6-3</strong></td>
+            <td>OTBR operations + unicast/multicast communication</td>
+            <td>Border router, routing</td>
+            <td>MAT-REQ-024, 025</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M6-4</strong></td>
+            <td>OpenThread CLI + Wireshark + cloud virtual hardware troubleshoot</td>
+            <td>Diagnostics</td>
+            <td>MAT-REQ-026</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/src/module6/mtt_module6_lab</pre>
+    </section>
+
+    <section>
+      <h2>Module 7 — Security, OTA &amp; Debugging</h2>
+      <p>Secure commissioning (PASE/CASE), encrypted communication, OTA workflow, Wireshark/OpenThread sniffer,
+        communication failure diagnosis — via cloud virtual hardware without physical boards.
+        See <a href="../modules/module7/index.html"><strong>Module 7 HTML lab</strong></a>.</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab M7-1</strong></td>
+            <td>Secure commissioning — <code>matter_secure_commissioning_lab_run()</code></td>
+            <td>PASE, CASE, certificates</td>
+            <td>MAT-REQ-010, 011, 027..029</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M7-2</strong></td>
+            <td>Encrypted communication — <code>matter_secure_communication_lab_run()</code></td>
+            <td>AES-CCM, session keys</td>
+            <td>MAT-REQ-029</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M7-3</strong></td>
+            <td>Secure OTA deploy — <code>matter_ota_workflow_run()</code></td>
+            <td>Download, SHA-256, apply</td>
+            <td>MAT-REQ-030, 031</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M7-4</strong></td>
+            <td>Wireshark, OpenThread sniffer, failure diagnosis + cloud VHW</td>
+            <td>Packet analysis, troubleshooting</td>
+            <td>MAT-REQ-032..034, 033</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/src/module7/mtt_module7_lab
+python tools/module1_wireshark_demo.py --demo</pre>
+    </section>
+
+    <section>
+      <h2>Module 8 — Capstone: Matter-over-Thread Smart Home</h2>
+      <p>End-to-end integration — Smart Light, Smart Plug, Environmental Sensor on Thread mesh,
+        OTBR, Matter Controller commissioning, E2E validation, production checklist.
+        See <a href="../modules/module8/index.html"><strong>Module 8 HTML lab</strong></a>.</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab M8-1</strong></td>
+            <td>Design smart home — <code>capstone_smart_home_init()</code></td>
+            <td>Multi-endpoint devices</td>
+            <td>MAT-REQ-035, 037</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M8-2</strong></td>
+            <td>Thread mesh + OTBR — <code>capstone_smart_home_start_thread()</code></td>
+            <td>Border router integration</td>
+            <td>MAT-REQ-024, 025, 035</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M8-3</strong></td>
+            <td>Matter Controller — <code>capstone_controller_commission_all()</code></td>
+            <td>CHIP Tool, PASE/CASE</td>
+            <td>MAT-REQ-008..011, 036</td>
+          </tr>
+          <tr>
+            <td><strong>Lab M8-4</strong></td>
+            <td>E2E validation + interop + production checklist</td>
+            <td>Testing, debugging, cloud VHW</td>
+            <td>MAT-REQ-036..038</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre>cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON -DMTT_ENABLE_TESTS=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/src/module8/mtt_module8_lab
+./build/src/mtt_reference_app</pre>
+    </section>
 
     <section>
       <h2>Module A — Embedded Fundamentals (C/C++)</h2>
@@ -279,8 +612,8 @@ cd cloud && docker compose -f docker-compose.kafka.yml --profile kafka-clients u
 
   <footer class="site-footer">
     <div class="container">
-      <p class="copyright-notice">&copy; 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.</p>
-      <p class="author-notice">Author: Muhammad Samiullah (CTO)</p>
+      <p class="copyright-notice">&copy; 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.</p>
+      <p class="author-notice">Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd</p>
       <p><a href="index.html">← Back to Setup Home</a></p>
     </div>
   </footer>

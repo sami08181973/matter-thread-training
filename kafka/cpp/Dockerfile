@@ -15,7 +15,7 @@ COPY CMakeLists.txt producer.cpp consumer.cpp ./
 RUN cmake -B build -G Ninja && cmake --build build
 
 FROM ubuntu:22.04
-RUN apt-get update && apt-get install -y --no-install-recommends librdkafka1 \
+RUN apt-get update && apt-get install -y --no-install-recommends librdkafka1 librdkafka++1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

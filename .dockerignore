@@ -1,0 +1,12 @@
+build/
+.git/
+.github/
+**/__pycache__/
+**/*.pyc
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+terraform/**/.terraform/
+agent-tools/
+terminals/

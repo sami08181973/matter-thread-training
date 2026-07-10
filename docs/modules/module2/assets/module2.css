@@ -1,0 +1,83 @@
+/* Module 2 — Embedded AI Design Labs Pvt Ltd */
+
+.module-hero.m2 {
+  background: linear-gradient(135deg, #4338ca 0%, #312e81 100%);
+}
+
+.hierarchy-tree {
+  font-family: ui-monospace, monospace;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1.25rem;
+  border-radius: 8px;
+  line-height: 1.8;
+  font-size: 0.9rem;
+}
+
+.hierarchy-tree .node { color: #38bdf8; }
+.hierarchy-tree .ep { color: #a78bfa; }
+.hierarchy-tree .cluster { color: #34d399; }
+.hierarchy-tree .attr { color: #fbbf24; }
+
+.transport-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.transport-card {
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.transport-card.selected { border-color: #4338ca; background: #eef2ff; }
+.transport-card h4 { margin-bottom: 0.5rem; }
+
+.light-controls {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+.light-bulb {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  margin: 1rem auto;
+  box-shadow: inset 0 -10px 20px rgba(0,0,0,0.1);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.light-bulb.on {
+  background: #fde047;
+  box-shadow: 0 0 40px #facc15, inset 0 -5px 15px rgba(0,0,0,0.1);
+}
+
+.arch-diagram-m2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+.arch-box-m2 {
+  border: 2px solid #4338ca;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  text-align: center;
+  min-width: 200px;
+}
+
+.arch-arrow-m2 { color: #64748b; font-size: 1.2rem; }

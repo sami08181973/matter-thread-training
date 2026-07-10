@@ -1,0 +1,80 @@
+/* Module 6 — Embedded AI Design Labs Pvt Ltd */
+
+.module-hero.m6 {
+  background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+}
+
+.network-status {
+  background: #f5f3ff;
+  border: 1px solid #c4b5fd;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+}
+
+.comm-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+@media (max-width: 700px) {
+  .comm-panel { grid-template-columns: 1fr; }
+}
+
+.comm-box {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.comm-box h4 { margin-bottom: 0.75rem; }
+.comm-box.unicast { border-color: #7c3aed; }
+.comm-box.multicast { border-color: #a78bfa; }
+
+.device-list {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: 8px;
+  line-height: 1.8;
+}
+
+.device-list .joined { color: #34d399; }
+
+.cli-console {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  background: #1e1b4b;
+  color: #e9d5ff;
+  padding: 1rem;
+  border-radius: 8px;
+  min-height: 120px;
+  margin-top: 1rem;
+}
+
+.otbr-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0;
+}
+
+.otbr-box {
+  border: 2px solid #7c3aed;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  min-width: 140px;
+  background: #faf5ff;
+}
+
+.otbr-arrow { color: #64748b; font-size: 1.5rem; }

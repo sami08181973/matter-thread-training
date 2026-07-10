@@ -9,9 +9,29 @@
  */
 
 #include "matter/matter_interaction.h"
+#include "matter/matter_cluster_std.h"
+#include "matter/matter_cluster_custom.h"
 #include "diagnostics/matter_diagnostics.h"
 
 #include <string.h>
+
+static mtt_status_t matter_interaction_find_attribute(matter_cluster_t *cluster,
+                                                    matter_attribute_id_t attr_id,
+                                                    matter_attribute_t **out)
+{
+    if (cluster == NULL || out == NULL) {
+        return MTT_ERR_INVALID_ARG;
+    }
+
+    for (size_t i = 0U; i < cluster->attr_count; ++i) {
+        if (cluster->attributes[i].id == attr_id) {
+            *out = &cluster->attributes[i];
+            return MTT_OK;
+        }
+    }
+
+    return MTT_ERR_CLUSTER;
+}
 
 /**
  * @brief   Dispatch a Matter interaction request to the data model
@@ -51,17 +71,36 @@ mtt_status_t matter_interaction_dispatch(matter_node_t *node,
      * Subscribe establishes a reporting interval for attribute changes.
      */
     switch (req->action) {
-    case MATTER_ACTION_READ:
+    case MATTER_ACTION_READ: {
+        matter_attribute_t *attr = NULL;
         MTT_LOG(MTT_LOG_DEBUG, "MAT-REQ-007", "Read ep=0x%04X cluster=0x%04X attr=0x%08X",
                 req->endpoint_id, req->cluster_id, req->attribute_id);
+        status = matter_interaction_find_attribute(cluster, req->attribute_id, &attr);
+        if (status == MTT_OK && req->payload != NULL && attr != NULL) {
+            status = matter_attribute_get(attr, req->payload);
+        }
         break;
-    case MATTER_ACTION_WRITE:
+    }
+    case MATTER_ACTION_WRITE: {
+        matter_attribute_t *attr = NULL;
         MTT_LOG(MTT_LOG_DEBUG, "MAT-REQ-007", "Write ep=0x%04X cluster=0x%04X attr=0x%08X",
                 req->endpoint_id, req->cluster_id, req->attribute_id);
+        status = matter_interaction_find_attribute(cluster, req->attribute_id, &attr);
+        if (status == MTT_OK && req->payload != NULL && attr != NULL) {
+            status = matter_attribute_set(attr, req->payload, attr->type);
+        }
         break;
+    }
     case MATTER_ACTION_INVOKE:
         MTT_LOG(MTT_LOG_INFO, "MAT-REQ-007", "Invoke ep=0x%04X cluster=0x%04X cmd=0x%04X",
                 req->endpoint_id, req->cluster_id, req->command_id);
+        if (req->cluster_id == MATTER_CLUSTER_ID_ON_OFF) {
+            status = matter_cluster_on_off_handle_command(cluster, req->command_id);
+        } else if (req->cluster_id == MATTER_CLUSTER_ID_CUSTOM_TRAINING) {
+            status = matter_cluster_custom_handle_command(cluster, req->command_id);
+        } else {
+            status = MTT_ERR_CLUSTER;
+        }
         break;
     case MATTER_ACTION_SUBSCRIBE:
         MTT_LOG(MTT_LOG_DEBUG, "MAT-REQ-007", "Subscribe ep=0x%04X cluster=0x%04X",
@@ -71,8 +110,6 @@ mtt_status_t matter_interaction_dispatch(matter_node_t *node,
         status = MTT_ERR_INVALID_ARG;
         break;
     }
-
-    (void)cluster;
 
     if (cb != NULL) {
         cb(req, status, user_ctx);
