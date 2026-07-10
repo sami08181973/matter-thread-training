@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azure Cloud Setup — Matter/Thread Training</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Microsoft Azure Setup</h1>
+      <p class="subtitle">AKS, Container Registry — Cloud virtual hardware &amp; Kafka/Kubernetes lab</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="index.html">Home</a> &rsaquo; Azure Cloud
+  </nav>
+
+  <main class="container">
+    <div class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#account">Create Azure Account</a></li>
+        <li><a href="#cli">Install Azure CLI</a></li>
+        <li><a href="#resource-group">Create Resource Group</a></li>
+        <li><a href="#aks">Deploy AKS Cluster</a></li>
+        <li><a href="#kafka">Deploy Kafka on AKS</a></li>
+        <li><a href="#vm">Alternative: VM + Docker</a></li>
+        <li><a href="#github">GitHub Actions</a></li>
+        <li><a href="#verify">Verify</a></li>
+      </ol>
+    </div>
+
+    <section id="account">
+      <h2>1. Create Azure Account</h2>
+      <div class="step">
+        <span class="step-number">1</span>
+        <h3>Sign Up</h3>
+        <ol>
+          <li>Go to <a href="https://azure.microsoft.com/free/" target="_blank">azure.microsoft.com/free</a></li>
+          <li>Create account with Microsoft email</li>
+          <li>Verify phone and credit card (free tier: 12 months limited services)</li>
+          <li>Access <a href="https://portal.azure.com/" target="_blank">portal.azure.com</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="cli">
+      <h2>2. Install Azure CLI</h2>
+      <pre># Windows:
+winget install Microsoft.AzureCLI
+
+# Linux:
+curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+
+# macOS:
+brew install azure-cli
+
+az --version
+az login
+# Browser opens for authentication
+
+az account list --output table
+az account set --subscription "Your Subscription Name"</pre>
+    </section>
+
+    <section id="resource-group">
+      <h2>3. Create Resource Group</h2>
+      <pre>export RESOURCE_GROUP=mtt-training-rg
+export LOCATION=eastus
+export ACR_NAME=mtttrainingacr
+
+az group create --name $RESOURCE_GROUP --location $LOCATION
+
+# Container Registry for Docker images
+az acr create --resource-group $RESOURCE_GROUP \
+  --name $ACR_NAME --sku Basic
+
+az acr login --name $ACR_NAME</pre>
+    </section>
+
+    <section id="aks">
+      <h2>4. Deploy AKS (Azure Kubernetes Service)</h2>
+      <div class="step">
+        <span class="step-number">4</span>
+        <h3>Create AKS Cluster</h3>
+        <pre>export AKS_CLUSTER=mtt-training-aks
+
+az aks create \
+  --resource-group $RESOURCE_GROUP \
+  --name $AKS_CLUSTER \
+  --node-count 2 \
+  --node-vm-size Standard_B2s \
+  --enable-addons monitoring \
+  --attach-acr $ACR_NAME \
+  --generate-ssh-keys
+
+# Configure kubectl
+az aks get-credentials \
+  --resource-group $RESOURCE_GROUP \
+  --name $AKS_CLUSTER
+
+kubectl get nodes</pre>
+      </div>
+
+      <div class="note">
+        <strong>Install kubectl</strong> (if not present):
+        <pre>az aks install-cli
+# Or: winget install Kubernetes.kubectl</pre>
+      </div>
+    </section>
+
+    <section id="kafka">
+      <h2>5. Deploy Kafka on AKS</h2>
+      <pre># Install Helm
+# Windows: winget install Helm.Helm
+# Linux: curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+
+# Add Bitnami repo and install Kafka
+helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo update
+
+kubectl create namespace matter-training
+
+helm install kafka bitnami/kafka \
+  --namespace matter-training \
+  --set replicaCount=1 \
+  --set zookeeper.replicaCount=1 \
+  --set persistence.enabled=false
+
+# Wait for pods
+kubectl -n matter-training wait --for=condition=ready pod -l app.kubernetes.io/name=kafka --timeout=300s
+
+# Build and push training images to ACR
+az acr build --registry $ACR_NAME \
+  --image mtt-simulator:latest \
+  --file docker/Dockerfile.simulator .
+
+az acr build --registry $ACR_NAME \
+  --image mtt-kafka-java:latest \
+  --file kafka/java/Dockerfile kafka/java
+
+# Deploy K8s manifests (update image refs to $ACR_NAME.azurecr.io/...)
+kubectl apply -k k8s/base/</pre>
+    </section>
+
+    <section id="vm">
+      <h2>6. Alternative: Azure VM + Docker (Simplest)</h2>
+      <pre># Create Ubuntu 22.04 VM
+az vm create \
+  --resource-group $RESOURCE_GROUP \
+  --name mtt-cloud-vm \
+  --image Ubuntu2204 \
+  --size Standard_B2s \
+  --admin-username azureuser \
+  --generate-ssh-keys \
+  --public-ip-sku Standard
+
+# Open port 8080
+az vm open-port --resource-group $RESOURCE_GROUP \
+  --name mtt-cloud-vm --port 8080
+
+# Get public IP
+az vm show -d --resource-group $RESOURCE_GROUP \
+  --name mtt-cloud-vm --query publicIps -o tsv
+
+# SSH and deploy
+ssh azureuser@&lt;public-ip&gt;
+sudo apt-get update && sudo apt-get install -y docker.io docker-compose-plugin git
+git clone &lt;repo-url&gt;
+cd matter-thread-training/cloud
+docker compose -f docker-compose.kafka.yml up --build</pre>
+
+      <div class="note">
+        <pre>export MTT_CLOUD_PROVIDER=azure
+export MTT_CLOUD_HOST=&lt;vm-public-ip&gt;
+export MTT_CLOUD_PORT=8080
+export MTT_DEVICE_ID=virtual-esp32-001</pre>
+      </div>
+    </section>
+
+    <section id="github">
+      <h2>7. GitHub Actions (Azure)</h2>
+      <p>Add these secrets to your GitHub repository:</p>
+      <table class="data-table">
+        <thead><tr><th>Secret</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>AZURE_CREDENTIALS</code></td><td>Service principal JSON (see below)</td></tr>
+          <tr><td><code>AZURE_SUBSCRIPTION_ID</code></td><td>Subscription ID</td></tr>
+          <tr><td><code>AZURE_RESOURCE_GROUP</code></td><td><code>mtt-training-rg</code></td></tr>
+        </tbody>
+      </table>
+      <pre># Create service principal for GitHub Actions
+az ad sp create-for-rbac --name "mtt-github-actions" \
+  --role contributor \
+  --scopes /subscriptions/$AZURE_SUBSCRIPTION_ID/resourceGroups/$RESOURCE_GROUP \
+  --sdk-auth</pre>
+      <p>Copy the JSON output to GitHub secret <code>AZURE_CREDENTIALS</code>.</p>
+    </section>
+
+    <section id="verify" class="verify-box">
+      <h2>8. Verify Azure Setup</h2>
+      <pre>az account show
+kubectl get pods -n matter-training
+curl http://&lt;vm-or-lb-ip&gt;:8080/health
+
+# Kafka test (from a pod or local with port-forward):
+kubectl -n matter-training port-forward svc/kafka 9092:9092
+# Then run Java/Go/C++ Kafka clients against localhost:9092</pre>
+      <div class="success-box">
+        Azure lab ready. Return to <a href="index.html">Setup Home</a> to begin mandatory lab exercises.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="index.html">← Back to Setup Home</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Install Nordic nRF Connect SDK — Matter/Thread Training</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Install Nordic nRF Connect SDK</h1>
+      <p class="subtitle">TOOL-017 — Nordic SDK for nRF52840 Thread, BLE &amp; Matter</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="index.html">Home</a> &rsaquo; Nordic SDK
+  </nav>
+
+  <main class="container">
+    <div class="note">
+      <strong>Prerequisites:</strong> VS Code with nRF Connect extension, Git, Python 3,
+      CMake 3.20+, Ninja. nRF Connect SDK v2.5+ recommended for Matter-over-Thread.
+    </div>
+
+    <div class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#nrfutil">Install nRF Util &amp; Toolchain</a></li>
+        <li><a href="#vscode">VS Code nRF Connect Extension</a></li>
+        <li><a href="#sdk">Install nRF Connect SDK</a></li>
+        <li><a href="#matter">Matter &amp; OpenThread</a></li>
+        <li><a href="#verify">Verify Installation</a></li>
+      </ol>
+    </div>
+
+    <section id="nrfutil">
+      <h2>1. Install nRF Util &amp; Toolchain Manager</h2>
+
+      <div class="step">
+        <span class="step-number">1</span>
+        <h3>Windows</h3>
+        <ol>
+          <li>Download <strong>nRF Connect for Desktop</strong> from
+            <a href="https://www.nordicsemi.com/Products/Development-tools/nrf-connect-for-desktop" target="_blank">nordicsemi.com</a></li>
+          <li>Install and open → add <strong>Toolchain Manager</strong> app</li>
+          <li>In Toolchain Manager → Install <strong>nRF Connect SDK v2.5.0</strong></li>
+          <li>Click <strong>Open VS Code</strong> when install completes</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <span class="step-number">2</span>
+        <h3>Linux (Ubuntu 22.04)</h3>
+        <pre>wget https://files.nordicsemi.com/artifactory/swtools/external/nrfutil/executables/x86_64-unknown-linux-gnu/nrfutil
+chmod +x nrfutil
+sudo mv nrfutil /usr/local/bin/
+
+# Install Toolchain Manager
+nrfutil install toolchain-manager
+nrfutil toolchain-manager install --ncs-version v2.5.0
+nrfutil toolchain-manager launch --ncs-version v2.5.0 --shell</pre>
+      </div>
+
+      <div class="step">
+        <span class="step-number">3</span>
+        <h3>macOS</h3>
+        <pre>brew tap nordicsemiconductor/tools
+brew install nrfconnect
+# Open nRF Connect for Desktop → Toolchain Manager → Install SDK v2.5.0</pre>
+      </div>
+    </section>
+
+    <section id="vscode">
+      <h2>2. VS Code nRF Connect Extension</h2>
+      <ol>
+        <li>Install extension: <code>nordic-semiconductor.nrf-connect</code></li>
+        <li><kbd>Ctrl+Shift+P</kbd> → <strong>nRF Connect: Manage toolchains</strong></li>
+        <li>Select installed SDK v2.5.0 toolchain</li>
+        <li><kbd>Ctrl+Shift+P</kbd> → <strong>nRF Connect: Manage SDKs</strong> → verify SDK path</li>
+      </ol>
+    </section>
+
+    <section id="sdk">
+      <h2>3. Build a Sample Application (nRF52840 DK)</h2>
+      <div class="step">
+        <span class="step-number">4</span>
+        <h3>Thread Co-Processor Sample</h3>
+        <pre># In VS Code: nRF Connect sidebar → Open existing application
+# Path: &lt;SDK&gt;/zephyr/samples/net/openthread/cli
+
+west build -b nrf52840dk_nrf52840
+west flash
+
+# Serial terminal (TOOL-014) — 115200 baud
+# OT CLI: uart_ifconfig, ot state, ot ping</pre>
+      </div>
+
+      <div class="warning">
+        <strong>No nRF52840 board?</strong> Use the cloud virtual hardware lab
+        (<a href="index.html">Setup Home</a>) — Thread networking is simulated in the training reference app.
+      </div>
+    </section>
+
+    <section id="matter">
+      <h2>4. Matter &amp; OpenThread on Nordic</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Component</th><th>Path / Tool</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>OpenThread SDK</td><td>TOOL-004, SDK openthread/</td><td>MAT-REQ-019..026</td></tr>
+          <tr><td>Matter SDK</td><td>nrfconnect/sdk-nrf/applications/matter</td><td>MAT-REQ-012..015</td></tr>
+          <tr><td>BLE commissioning</td><td>NimBLE stack</td><td>MAT-REQ-008..009</td></tr>
+          <tr><td>OTBR (Pi)</td><td>TOOL-005, TOOL-018</td><td>MAT-REQ-024</td></tr>
+          <tr><td>OpenThread CLI</td><td>TOOL-015</td><td>MAT-REQ-026</td></tr>
+        </tbody>
+      </table>
+      <pre># Matter light bulb example (nRF52840 DK)
+cd nrf/samples/matter/light_switch
+west build -b nrf52840dk_nrf52840
+west flash</pre>
+    </section>
+
+    <section id="verify" class="verify-box">
+      <h2>5. Verify Installation</h2>
+      <pre>west --version
+# Expected: West version x.x.x
+
+nrfutil toolchain-manager list
+# Should show nRF Connect SDK v2.5.0 [installed]
+
+# In VS Code terminal (with SDK environment):
+cmake --version
+ninja --version</pre>
+      <div class="success-box">
+        Next: <a href="docker-tools.html">Install Docker &amp; Build Tools</a> or
+        <a href="aws-cloud.html">Configure AWS Cloud</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="index.html">← Back to Setup Home</a> &nbsp;|&nbsp; TOOL-004 OpenThread &nbsp;|&nbsp; TOOL-017 nRF52840</p>
+    </div>
+  </footer>
+</body>
+</html>

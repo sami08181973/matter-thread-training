@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Install ESP-IDF — Matter/Thread Training</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Install ESP-IDF</h1>
+      <p class="subtitle">TOOL-003 — Espressif SDK for ESP32 Matter, FreeRTOS, Wi-Fi &amp; BLE</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="index.html">Home</a> &rsaquo; ESP-IDF
+  </nav>
+
+  <main class="container">
+    <div class="note">
+      <strong>Prerequisites:</strong> VS Code installed (<a href="vscode.html">guide</a>), Git (TOOL-011),
+      Python 3.8+, 10 GB free disk space. ESP-IDF v5.1+ required for Matter SDK support.
+    </div>
+
+    <div class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#windows">Windows Installation</a></li>
+        <li><a href="#linux">Linux Installation</a></li>
+        <li><a href="#macos">macOS Installation</a></li>
+        <li><a href="#matter">Matter SDK Setup</a></li>
+        <li><a href="#freertos">FreeRTOS &amp; Networking</a></li>
+        <li><a href="#verify">Verify Installation</a></li>
+      </ol>
+    </div>
+
+    <section id="windows">
+      <h2>1. Windows Installation (Recommended: ESP-IDF Tools Installer)</h2>
+
+      <div class="step">
+        <span class="step-number">1</span>
+        <h3>Download ESP-IDF Tools Installer</h3>
+        <ol>
+          <li>Go to <a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/windows-setup.html" target="_blank">ESP-IDF Windows Setup Guide</a></li>
+          <li>Download <strong>esp-idf-tools-setup-online.exe</strong></li>
+          <li>Run installer — select <strong>ESP-IDF v5.1</strong> or later</li>
+          <li>Install path: <code>C:\Espressif</code> (default)</li>
+          <li>Components: Git, Python, CMake, Ninja, cross-compiler toolchains</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <span class="step-number">2</span>
+        <h3>Configure via VS Code ESP-IDF Extension</h3>
+        <ol>
+          <li>Open VS Code → install <strong>ESP-IDF</strong> extension (<code>espressif.esp-idf-extension</code>)</li>
+          <li>Press <kbd>Ctrl+Shift+P</kbd> → <strong>ESP-IDF: Configure ESP-IDF Extension</strong></li>
+          <li>Select <strong>USE EXISTING SETUP</strong> if installer was used, or <strong>EXPRESS</strong> for guided install</li>
+          <li>Set ESP-IDF path: <code>C:\Espressif\frameworks\esp-idf-v5.1</code></li>
+          <li>Set tools path: <code>C:\Espressif\tools</code></li>
+          <li>Select target: <strong>esp32</strong> or <strong>esp32c3</strong> for Matter</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <span class="step-number">3</span>
+        <h3>Manual Install (Alternative)</h3>
+        <pre>mkdir C:\Espressif
+cd C:\Espressif
+git clone -b v5.1.2 --recursive https://github.com/espressif/esp-idf.git
+cd esp-idf
+install.bat esp32
+export.bat</pre>
+        <p>Run <code>export.bat</code> in every new terminal before building.</p>
+      </div>
+    </section>
+
+    <section id="linux">
+      <h2>2. Linux Installation (Ubuntu 22.04)</h2>
+      <pre>sudo apt-get update
+sudo apt-get install -y git wget flex bison gperf python3 python3-pip \
+  python3-venv cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0
+
+mkdir -p ~/esp
+cd ~/esp
+git clone -b v5.1.2 --recursive https://github.com/espressif/esp-idf.git
+cd esp-idf
+./install.sh esp32
+echo '. $HOME/esp/esp-idf/export.sh' &gt;&gt; ~/.bashrc
+source ~/.bashrc</pre>
+    </section>
+
+    <section id="macos">
+      <h2>3. macOS Installation</h2>
+      <pre>brew install cmake ninja dfu-util python3
+mkdir -p ~/esp && cd ~/esp
+git clone -b v5.1.2 --recursive https://github.com/espressif/esp-idf.git
+cd esp-idf
+./install.sh esp32
+echo '. $HOME/esp/esp-idf/export.sh' &gt;&gt; ~/.zprofile
+source ~/.zprofile</pre>
+    </section>
+
+    <section id="matter">
+      <h2>4. Matter SDK (Connected Home IP) Setup</h2>
+      <div class="step">
+        <span class="step-number">4</span>
+        <h3>Clone ESP-Matter</h3>
+        <pre>cd ~/esp   # or C:\Espressif
+git clone --recursive https://github.com/espressif/esp-matter.git
+cd esp-matter
+./install.sh
+cd examples/light
+idf.py set-target esp32c3
+idf.py build</pre>
+        <p>This provides Matter clusters, commissioning (QR/Manual), and Thread/Wi-Fi transport for MAT-REQ-012..018.</p>
+      </div>
+    </section>
+
+    <section id="freertos">
+      <h2>5. FreeRTOS, TCP/IP &amp; IPv6 Concepts</h2>
+      <p>ESP-IDF includes FreeRTOS, lwIP TCP/IP stack, and IPv6 support by default:</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Concept</th><th>ESP-IDF Component</th><th>Training Lab</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>FreeRTOS tasks/queues</td><td><code>freertos/</code></td><td>Lab 05 GPIO tasks</td></tr>
+          <tr><td>TCP/IP (lwIP)</td><td><code>lwip/</code></td><td>Lab 08 networking</td></tr>
+          <tr><td>IPv6</td><td><code>CONFIG_LWIP_IPV6</code></td><td>Lab 09 Thread/IPv6</td></tr>
+          <tr><td>Wi-Fi</td><td><code>esp_wifi/</code></td><td>Lab 03 commissioning</td></tr>
+          <tr><td>BLE</td><td><code>bt/</code> NimBLE</td><td>Lab 03 BLE commissioning</td></tr>
+        </tbody>
+      </table>
+      <p>Enable IPv6 in <code>sdkconfig</code>:</p>
+      <pre>idf.py menuconfig
+# Component config → LWIP → Enable IPv6</pre>
+    </section>
+
+    <section id="verify" class="verify-box">
+      <h2>6. Verify Installation</h2>
+      <pre>idf.py --version
+# Expected: ESP-IDF v5.1.x
+
+idf.py --list-targets
+# Should include esp32, esp32c3, esp32s3
+
+python $IDF_PATH/tools/idf.py --version</pre>
+      <div class="warning">
+        <strong>Cloud Lab Option:</strong> If you do not have an ESP32 board, use the
+        <a href="aws-cloud.html">cloud virtual hardware lab</a> — same C/C++ code runs against the cloud simulator.
+      </div>
+      <div class="success-box">
+        Next: <a href="nordic-sdk.html">Install Nordic nRF Connect SDK</a> (Thread/Matter on nRF52840)
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="index.html">← Back to Setup Home</a> &nbsp;|&nbsp; TOOL-003 ESP-IDF &nbsp;|&nbsp; TOOL-016 ESP32</p>
+    </div>
+  </footer>
+</body>
+</html>

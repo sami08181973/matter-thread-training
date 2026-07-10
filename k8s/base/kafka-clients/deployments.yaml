@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-consumer-java
+  namespace: matter-training
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka-consumer-java
+  template:
+    metadata:
+      labels:
+        app: kafka-consumer-java
+    spec:
+      containers:
+        - name: java-consumer
+          image: mtt-kafka-java:latest
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
+            - name: KAFKA_TOPIC
+              value: "matter.telemetry"
+            - name: KAFKA_GROUP_ID
+              value: "mtt-java-consumer"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-consumer-go
+  namespace: matter-training
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka-consumer-go
+  template:
+    metadata:
+      labels:
+        app: kafka-consumer-go
+    spec:
+      containers:
+        - name: go-consumer
+          image: mtt-kafka-go:latest
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
+            - name: KAFKA_TOPIC
+              value: "matter.commissioning"
+            - name: KAFKA_GROUP_ID
+              value: "mtt-go-consumer"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-producer-cpp
+  namespace: matter-training
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka-producer-cpp
+  template:
+    metadata:
+      labels:
+        app: kafka-producer-cpp
+    spec:
+      containers:
+        - name: cpp-producer
+          image: mtt-kafka-cpp:latest
+          env:
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
+            - name: KAFKA_TOPIC
+              value: "matter.commands"
+            - name: KAFKA_MODE
+              value: "produce"

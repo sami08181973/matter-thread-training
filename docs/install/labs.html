@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mandatory Lab Exercises — Matter/Thread Training</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Mandatory Hands-On Lab Exercises</h1>
+      <p class="subtitle">Embedded Systems · IoT · C/C++ · TCP/IP · IPv6 · FreeRTOS · BLE · Wi-Fi · Matter · Thread · Kafka</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="index.html">Home</a> &rsaquo; Lab Exercises
+  </nav>
+
+  <main class="container">
+    <div class="warning">
+      <strong>Before starting:</strong> Complete all <a href="index.html">installation guides</a>
+      (VS Code, ESP-IDF or Nordic SDK, Docker, and one cloud provider).
+    </div>
+
+    <section>
+      <h2>Module A — Embedded Fundamentals (C/C++)</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab A1</strong></td>
+            <td>Build and run <code>mtt_reference_app</code> against cloud virtual hardware</td>
+            <td>C/C++, CMake, cloud HTTP client</td>
+            <td>MAT-REQ-037</td>
+          </tr>
+          <tr>
+            <td><strong>Lab A2</strong></td>
+            <td>Implement GPIO write/read via <code>vhw_gpio.c</code> — observe cloud simulator</td>
+            <td>GPIO, virtual hardware abstraction</td>
+            <td>MAT-REQ-016</td>
+          </tr>
+          <tr>
+            <td><strong>Lab A3</strong></td>
+            <td>Map temperature sensor to Matter Temperature Measurement cluster</td>
+            <td>Sensors, data model, attributes</td>
+            <td>MAT-REQ-017, 006</td>
+          </tr>
+          <tr>
+            <td><strong>Lab A4</strong></td>
+            <td>Invoke On/Off cluster command → actuator relay control</td>
+            <td>Commands, actuators, interaction model</td>
+            <td>MAT-REQ-018, 007</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre># Lab A1 commands:
+export MTT_CLOUD_HOST=localhost
+export MTT_CLOUD_PORT=8080
+cmake -B build -G Ninja -DMTT_ENABLE_CLOUD_HTTP=ON
+cmake --build build && ./build/src/mtt_reference_app</pre>
+    </section>
+
+    <section>
+      <h2>Module B — Networking (TCP/IP, IPv6, BLE, Wi-Fi)</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab B1</strong></td>
+            <td>Compare Matter vs Zigbee vs BLE vs Wi-Fi — fill protocol comparison table</td>
+            <td>IoT connectivity technologies</td>
+            <td>MAT-REQ-001..003</td>
+          </tr>
+          <tr>
+            <td><strong>Lab B2</strong></td>
+            <td>Configure IPv6 on ESP-IDF (<code>menuconfig</code> → LWIP IPv6)</td>
+            <td>TCP/IP, IPv6, lwIP</td>
+            <td>MAT-REQ-021</td>
+          </tr>
+          <tr>
+            <td><strong>Lab B3</strong></td>
+            <td>BLE commissioning: generate QR + Manual pairing codes</td>
+            <td>BLE, PASE, commissioning</td>
+            <td>MAT-REQ-008..009</td>
+          </tr>
+          <tr>
+            <td><strong>Lab B4</strong></td>
+            <td>Thread mesh: set Leader/Router/REED/End Device roles</td>
+            <td>Thread, IPv6 mesh</td>
+            <td>MAT-REQ-019..022</td>
+          </tr>
+          <tr>
+            <td><strong>Lab B5</strong></td>
+            <td>OTBR setup — route between Wi-Fi backbone and Thread mesh</td>
+            <td>Wi-Fi, OTBR, border routing</td>
+            <td>MAT-REQ-024..025</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Module C — ESP-IDF &amp; FreeRTOS</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab C1</strong></td>
+            <td>Create FreeRTOS task for periodic sensor polling (ESP-IDF)</td>
+            <td>FreeRTOS tasks, queues</td>
+            <td>MAT-REQ-017</td>
+          </tr>
+          <tr>
+            <td><strong>Lab C2</strong></td>
+            <td>Build ESP-Matter light example — flash to ESP32-C3 (or cloud stub)</td>
+            <td>ESP-IDF, Matter SDK</td>
+            <td>MAT-REQ-012..014</td>
+          </tr>
+          <tr>
+            <td><strong>Lab C3</strong></td>
+            <td>Implement custom Matter cluster (training counter)</td>
+            <td>Custom clusters, events</td>
+            <td>MAT-REQ-015</td>
+          </tr>
+          <tr>
+            <td><strong>Lab C4</strong></td>
+            <td>Secure OTA: download, verify SHA-256, apply firmware</td>
+            <td>OTA, integrity check</td>
+            <td>MAT-REQ-030..031</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre># Lab C2 (ESP-Matter):
+cd ~/esp/esp-matter/examples/light
+idf.py set-target esp32c3
+idf.py build flash monitor</pre>
+    </section>
+
+    <section>
+      <h2>Module D — Nordic SDK &amp; OpenThread</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab D1</strong></td>
+            <td>Build OpenThread CLI sample on nRF52840 DK</td>
+            <td>Nordic SDK, OT CLI (TOOL-015)</td>
+            <td>MAT-REQ-019..020</td>
+          </tr>
+          <tr>
+            <td><strong>Lab D2</strong></td>
+            <td>Thread ping diagnostics — measure RTT between nodes</td>
+            <td>Thread diagnostics, IPv6 ping</td>
+            <td>MAT-REQ-026</td>
+          </tr>
+          <tr>
+            <td><strong>Lab D3</strong></td>
+            <td>Matter light switch on nRF52840 — commission via CHIP Tool</td>
+            <td>Matter, Thread, Nordic SDK</td>
+            <td>MAT-REQ-038</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Module E — Security, Diagnostics &amp; Integration</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Skills</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab E1</strong></td>
+            <td>Establish PASE session during commissioning, then CASE operational session</td>
+            <td>PASE, CASE, certificates</td>
+            <td>MAT-REQ-010..011, 027..029</td>
+          </tr>
+          <tr>
+            <td><strong>Lab E2</strong></td>
+            <td>Capture Matter/Thread packets in Wireshark — apply display filters</td>
+            <td>Wireshark, protocol analysis</td>
+            <td>MAT-REQ-033</td>
+          </tr>
+          <tr>
+            <td><strong>Lab E3</strong></td>
+            <td>Troubleshoot failed commissioning using diagnostics checklist</td>
+            <td>Logging, troubleshooting</td>
+            <td>MAT-REQ-034</td>
+          </tr>
+          <tr>
+            <td><strong>Lab E4</strong></td>
+            <td>End-to-end: Controller → Matter Device → Thread → actuator</td>
+            <td>Full system integration</td>
+            <td>MAT-REQ-035..036</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre># Lab E2 Wireshark filters:
+python tools/wireshark_helpers.py --guide</pre>
+    </section>
+
+    <section>
+      <h2>Module F — Kafka, Kubernetes &amp; Cloud CI/CD</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Exercise</th><th>Language</th><th>Req ID</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab F1</strong></td>
+            <td>Run Kafka stack locally — publish telemetry event</td>
+            <td>Docker, Python</td>
+            <td>MAT-REQ-032</td>
+          </tr>
+          <tr>
+            <td><strong>Lab F2</strong></td>
+            <td>Java consumer: read <code>matter.telemetry</code> topic</td>
+            <td>Java</td>
+            <td>MAT-REQ-032</td>
+          </tr>
+          <tr>
+            <td><strong>Lab F3</strong></td>
+            <td>Go consumer: read <code>matter.commissioning</code> topic</td>
+            <td>Go</td>
+            <td>MAT-REQ-008</td>
+          </tr>
+          <tr>
+            <td><strong>Lab F4</strong></td>
+            <td>C++ producer: publish <code>matter.commands</code> via librdkafka</td>
+            <td>C/C++</td>
+            <td>MAT-REQ-018</td>
+          </tr>
+          <tr>
+            <td><strong>Lab F5</strong></td>
+            <td>Deploy to AWS EKS or GCP GKE or Azure AKS via Terraform + GitHub Actions</td>
+            <td>Terraform, K8s</td>
+            <td>MAT-REQ-037</td>
+          </tr>
+        </tbody>
+      </table>
+      <pre># Lab F1:
+cd cloud && docker compose -f docker-compose.kafka.yml --profile kafka-clients up --build
+
+# Lab F5:
+# Push to GitHub → Actions → Deploy workflow → apply</pre>
+    </section>
+
+    <section class="verify-box">
+      <h2>Completion Checklist</h2>
+      <ol>
+        <li>All 12+ lab modules attempted (cloud path acceptable without physical boards)</li>
+        <li>VS Code, ESP-IDF or Nordic SDK installed and verified</li>
+        <li>Cloud environment deployed (AWS, GCP, or Azure)</li>
+        <li><code>mtt_reference_app</code> runs successfully against cloud simulator</li>
+        <li>At least one Kafka client (Java, Go, or C++) publishes/consumes events</li>
+        <li>Kubernetes pods running in cloud cluster</li>
+        <li>GitHub Actions CI pipeline passes on your fork</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="index.html">← Back to Setup Home</a></p>
+    </div>
+  </footer>
+</body>
+</html>

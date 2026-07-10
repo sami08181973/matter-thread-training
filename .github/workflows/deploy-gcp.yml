@@ -1,0 +1,165 @@
+name: Deploy — GCP GKE + Kafka
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Terraform action"
+        required: true
+        default: "apply"
+        type: choice
+        options:
+          - plan
+          - apply
+          - destroy
+  push:
+    branches: [main]
+    paths:
+      - 'terraform/gcp-gke/**'
+      - 'k8s/**'
+      - 'kafka/**'
+      - '.github/workflows/deploy-gcp.yml'
+
+env:
+  GCP_REGION: ${{ vars.GCP_REGION || 'us-central1' }}
+  CLUSTER_NAME: mtt-training-gke
+  AR_REPO: mtt-training
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  terraform:
+    name: Terraform (GKE + Kafka)
+    runs-on: ubuntu-latest
+    environment: gcp-production
+    outputs:
+      cluster_name: ${{ steps.tf-out.outputs.cluster_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        working-directory: terraform/gcp-gke
+        run: terraform init
+
+      - name: Terraform Plan
+        if: inputs.action == 'plan' || github.event_name == 'push'
+        working-directory: terraform/gcp-gke
+        run: |
+          terraform plan -var="gcp_project_id=${{ secrets.GCP_PROJECT_ID }}" -out=tfplan
+
+      - name: Terraform Apply
+        if: inputs.action == 'apply' || (github.event_name == 'push' && inputs.action != 'destroy')
+        working-directory: terraform/gcp-gke
+        run: |
+          terraform apply -auto-approve -var="gcp_project_id=${{ secrets.GCP_PROJECT_ID }}"
+
+      - name: Terraform Destroy
+        if: inputs.action == 'destroy'
+        working-directory: terraform/gcp-gke
+        run: |
+          terraform destroy -auto-approve -var="gcp_project_id=${{ secrets.GCP_PROJECT_ID }}"
+
+      - id: tf-out
+        working-directory: terraform/gcp-gke
+        run: |
+          echo "cluster_name=$(terraform output -raw cluster_name)" >> $GITHUB_OUTPUT
+
+  build-push:
+    name: Build & Push to Artifact Registry
+    runs-on: ubuntu-latest
+    needs: terraform
+    if: inputs.action != 'destroy'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker ${{ env.GCP_REGION }}-docker.pkg.dev --quiet
+
+      - name: Create Artifact Registry repo
+        run: |
+          gcloud artifacts repositories describe ${{ env.AR_REPO }} \
+            --location=${{ env.GCP_REGION }} 2>/dev/null \
+            || gcloud artifacts repositories create ${{ env.AR_REPO }} \
+              --repository-format=docker --location=${{ env.GCP_REGION }}
+
+      - name: Build & push images
+        env:
+          IMAGE_BASE: ${{ env.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ env.AR_REPO }}
+          TAG: ${{ github.sha }}
+        run: |
+          docker build -t $IMAGE_BASE/simulator:$TAG -f docker/Dockerfile.simulator .
+          docker build -t $IMAGE_BASE/reference-app:$TAG -f docker/Dockerfile.app .
+          docker build -t $IMAGE_BASE/kafka-java:$TAG kafka/java
+          docker build -t $IMAGE_BASE/kafka-go:$TAG kafka/go
+          docker build -t $IMAGE_BASE/kafka-cpp:$TAG kafka/cpp
+          for img in simulator reference-app kafka-java kafka-go kafka-cpp; do
+            docker push $IMAGE_BASE/$img:$TAG
+            docker tag $IMAGE_BASE/$img:$TAG $IMAGE_BASE/$img:latest
+            docker push $IMAGE_BASE/$img:latest
+          done
+
+  deploy-k8s:
+    name: Deploy to GKE (Kafka + Apps)
+    runs-on: ubuntu-latest
+    needs: [terraform, build-push]
+    if: inputs.action != 'destroy'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure kubectl
+        run: |
+          gcloud container clusters get-credentials ${{ needs.terraform.outputs.cluster_name }} \
+            --region ${{ env.GCP_REGION }} \
+            --project ${{ secrets.GCP_PROJECT_ID }}
+
+      - name: Install kustomize
+        run: |
+          curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash
+          sudo mv kustomize /usr/local/bin/
+
+      - name: Deploy manifests
+        run: |
+          kustomize build k8s/overlays/gcp | kubectl apply -f -
+          kubectl -n matter-training get pods
+          echo "=== GKE deployment complete ==="
+
+  kafka-smoke-test:
+    name: Kafka Smoke Test (Java + Go + C++)
+    runs-on: ubuntu-latest
+    needs: deploy-k8s
+    if: inputs.action != 'destroy'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run local Kafka smoke test
+        run: |
+          docker compose -f cloud/docker-compose.kafka.yml up -d kafka zookeeper kafka-init
+          sleep 45
+          KAFKA_MODE=produce KAFKA_TOPIC=matter.telemetry \
+            docker compose -f cloud/docker-compose.kafka.yml run --rm kafka-consumer-java
+          KAFKA_MODE=produce \
+            docker compose -f cloud/docker-compose.kafka.yml run --rm kafka-consumer-go
+          docker compose -f cloud/docker-compose.kafka.yml run --rm kafka-producer-cpp
+          docker compose -f cloud/docker-compose.kafka.yml down

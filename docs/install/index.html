@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matter &amp; Thread Training — Mandatory Lab Setup</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Matter-over-Thread Embedded IoT Training</h1>
+      <p class="subtitle">Mandatory Programmes &amp; Hands-On Lab Environment Setup</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="index.html">Home</a>
+  </nav>
+
+  <main class="container">
+    <section class="hero-card">
+      <h2>Training Objectives</h2>
+      <p>At the end of this programme, participants will gain hands-on experience in:</p>
+      <ul>
+        <li><strong>Embedded Systems, IoT &amp; Firmware Development</strong> using C/C++</li>
+        <li><strong>TCP/IP, IPv6</strong> and networking fundamentals</li>
+        <li><strong>RTOS concepts</strong> (FreeRTOS on ESP-IDF)</li>
+        <li><strong>BLE and Wi-Fi</strong> communication for Matter commissioning</li>
+        <li><strong>Matter &amp; Thread</strong> protocol development on cloud virtual hardware</li>
+        <li><strong>Apache Kafka</strong> event streaming on Kubernetes (AWS / GCP / Azure)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Mandatory Prerequisites</h2>
+      <table class="data-table">
+        <thead>
+          <tr><th>#</th><th>Requirement</th><th>Covered In</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Embedded Systems, IoT or Firmware Development experience</td><td>Lab Exercises 1–12</td></tr>
+          <tr><td>2</td><td>Strong proficiency in <strong>C/C++</strong> programming</td><td>All firmware labs</td></tr>
+          <tr><td>3</td><td>TCP/IP, IPv6 and networking fundamentals</td><td>Lab 8, 9, 19–21</td></tr>
+          <tr><td>4</td><td>RTOS concepts (FreeRTOS) — desirable</td><td>ESP-IDF labs</td></tr>
+          <tr><td>5</td><td>Basic BLE and Wi-Fi communication</td><td>Lab 3, commissioning labs</td></tr>
+          <tr><td>6</td><td>VS Code, ESP-IDF or Nordic SDK — advantageous</td><td>Installation guides below</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Step 1 — Install Development Tools</h2>
+      <p class="lead">Complete these installations <strong>before</strong> starting lab exercises. Estimated time: 2–4 hours.</p>
+      <div class="card-grid">
+        <a href="vscode.html" class="card">
+          <span class="card-icon">IDE</span>
+          <h3>Visual Studio Code</h3>
+          <p>Primary IDE with C/C++, Python, Docker, and ESP-IDF extensions.</p>
+          <span class="badge required">Required</span>
+        </a>
+        <a href="esp-idf.html" class="card">
+          <span class="card-icon">ESP</span>
+          <h3>ESP-IDF</h3>
+          <p>Espressif SDK for ESP32 — Matter firmware, FreeRTOS, Wi-Fi/BLE.</p>
+          <span class="badge required">Required</span>
+        </a>
+        <a href="nordic-sdk.html" class="card">
+          <span class="card-icon">NRF</span>
+          <h3>Nordic nRF Connect SDK</h3>
+          <p>Nordic SDK for nRF52840 — Thread, BLE, Matter on Nordic DK.</p>
+          <span class="badge recommended">Recommended</span>
+        </a>
+        <a href="docker-tools.html" class="card">
+          <span class="card-icon">DKR</span>
+          <h3>Docker &amp; Build Tools</h3>
+          <p>CMake, Ninja, Git, Docker for cloud virtual hardware lab.</p>
+          <span class="badge required">Required</span>
+        </a>
+        <a href="labs.html" class="card">
+          <span class="card-icon">LAB</span>
+          <h3>Mandatory Lab Exercises</h3>
+          <p>12+ hands-on modules: C/C++, ESP-IDF, Thread, Kafka, K8s.</p>
+          <span class="badge required">Required</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 2 — Configure Cloud Environment</h2>
+      <p class="lead">Choose <strong>one</strong> cloud provider for virtual hardware and Kafka/Kubernetes labs (no physical boards required).</p>
+      <div class="card-grid">
+        <a href="aws-cloud.html" class="card">
+          <span class="card-icon aws">AWS</span>
+          <h3>Amazon Web Services</h3>
+          <p>EKS, ECS, ECR — Terraform + GitHub Actions deploy.</p>
+        </a>
+        <a href="gcp-cloud.html" class="card">
+          <span class="card-icon gcp">GCP</span>
+          <h3>Google Cloud Platform</h3>
+          <p>GKE, Cloud Run, Artifact Registry.</p>
+        </a>
+        <a href="azure-cloud.html" class="card">
+          <span class="card-icon azure">Azure</span>
+          <h3>Microsoft Azure</h3>
+          <p>AKS, Container Registry, Azure CLI setup.</p>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Step 3 — Mandatory Lab Exercises</h2>
+      <p>See the full <a href="labs.html"><strong>Mandatory Lab Exercises guide</strong></a> for detailed hands-on modules.</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>Lab</th><th>Topic</th><th>Req ID</th><th>Tools</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lab 01</td><td>IoT connectivity &amp; Matter overview</td><td>MAT-REQ-001..004</td><td>VS Code, docs</td></tr>
+          <tr><td>Lab 02</td><td>Matter data model (Nodes, Clusters)</td><td>MAT-REQ-005..007</td><td>C/C++, VS Code</td></tr>
+          <tr><td>Lab 03</td><td>BLE/Wi-Fi commissioning (QR, Manual)</td><td>MAT-REQ-008..009</td><td>ESP-IDF, CHIP Tool</td></tr>
+          <tr><td>Lab 04</td><td>PASE/CASE secure sessions</td><td>MAT-REQ-010..011</td><td>OpenSSL, ESP-IDF</td></tr>
+          <tr><td>Lab 05</td><td>GPIO, sensors, actuators</td><td>MAT-REQ-016..018</td><td>ESP-IDF / Cloud VHW</td></tr>
+          <tr><td>Lab 06</td><td>Thread mesh &amp; IPv6</td><td>MAT-REQ-019..023</td><td>OpenThread, Nordic SDK</td></tr>
+          <tr><td>Lab 07</td><td>OTBR border router</td><td>MAT-REQ-024..026</td><td>Raspberry Pi / Cloud</td></tr>
+          <tr><td>Lab 08</td><td>Secure OTA firmware update</td><td>MAT-REQ-030..031</td><td>ESP-IDF, AWS/GCP OTA</td></tr>
+          <tr><td>Lab 09</td><td>Wireshark &amp; diagnostics</td><td>MAT-REQ-032..034</td><td>Wireshark, serial terminal</td></tr>
+          <tr><td>Lab 10</td><td>End-to-end Matter-over-Thread</td><td>MAT-REQ-035..038</td><td>All tools + Cloud</td></tr>
+          <tr><td>Lab 11</td><td>Kafka telemetry (Java)</td><td>MAT-REQ-032</td><td>Kafka, Kubernetes</td></tr>
+          <tr><td>Lab 12</td><td>Kafka clients (Go, C/C++)</td><td>MAT-REQ-018</td><td>Kafka, Terraform, CI/CD</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="verify-box">
+      <h2>Verify Your Setup</h2>
+      <ol>
+        <li>Open VS Code → Terminal: <code>code --version</code></li>
+        <li>ESP-IDF: <code>idf.py --version</code></li>
+        <li>Docker: <code>docker --version</code></li>
+        <li>Cloud: <code>aws sts get-caller-identity</code> or <code>gcloud auth list</code> or <code>az account show</code></li>
+        <li>Clone training repo and run: <code>cmake -B build &amp;&amp; cmake --build build</code></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Matter &amp; Thread Protocol Training &mdash; MAT-REQ-001..038 &mdash; Tool IDs TOOL-001..020</p>
+    </div>
+  </footer>
+</body>
+</html>

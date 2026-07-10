@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Install Visual Studio Code — Matter/Thread Training</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Install Visual Studio Code</h1>
+      <p class="subtitle">TOOL-001 — Primary IDE for C/C++, Python, Docker &amp; Embedded Development</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="index.html">Home</a> &rsaquo; Visual Studio Code
+  </nav>
+
+  <main class="container">
+    <div class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#download">Download &amp; Install</a></li>
+        <li><a href="#extensions">Required Extensions</a></li>
+        <li><a href="#settings">Recommended Settings</a></li>
+        <li><a href="#verify">Verify Installation</a></li>
+      </ol>
+    </div>
+
+    <section id="download">
+      <h2>1. Download &amp; Install VS Code</h2>
+
+      <div class="step">
+        <span class="step-number">1</span>
+        <h3>Windows 10/11</h3>
+        <ol>
+          <li>Download VS Code from <a href="https://code.visualstudio.com/download" target="_blank">code.visualstudio.com/download</a></li>
+          <li>Run <code>VSCodeUserSetup-x64.exe</code></li>
+          <li>Check these options during install:
+            <ul>
+              <li>Add to PATH</li>
+              <li>Register Code as editor for supported file types</li>
+              <li>Add "Open with Code" to context menu</li>
+            </ul>
+          </li>
+          <li>Launch VS Code from Start Menu</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <span class="step-number">2</span>
+        <h3>Ubuntu Linux 22.04</h3>
+        <pre>sudo apt-get update
+sudo apt-get install -y wget gpg
+wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor &gt; packages.microsoft.gpg
+sudo install -D -o root -g root -m 644 packages.microsoft.gpg /etc/apt/keyrings/packages.microsoft.gpg
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" | sudo tee /etc/apt/sources.list.d/vscode.list
+sudo apt-get update
+sudo apt-get install -y code</pre>
+      </div>
+
+      <div class="step">
+        <span class="step-number">3</span>
+        <h3>macOS</h3>
+        <ol>
+          <li>Download the Universal build from <a href="https://code.visualstudio.com/download" target="_blank">code.visualstudio.com</a></li>
+          <li>Drag <code>Visual Studio Code.app</code> to Applications</li>
+          <li>Open Terminal and run: <code>code</code> (install shell command from Command Palette: <kbd>Ctrl+Shift+P</kbd> → "Shell Command: Install 'code' command in PATH")</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="extensions">
+      <h2>2. Install Required Extensions</h2>
+      <p>Open VS Code → Extensions panel (<kbd>Ctrl+Shift+X</kbd>) and install:</p>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Extension</th><th>ID</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>C/C++</td><td><code>ms-vscode.cpptools</code></td><td>C/C++ IntelliSense, debugging</td></tr>
+          <tr><td>CMake Tools</td><td><code>ms-vscode.cmake-tools</code></td><td>CMake + Ninja build (TOOL-009, TOOL-010)</td></tr>
+          <tr><td>ESP-IDF</td><td><code>espressif.esp-idf-extension</code></td><td>ESP32 firmware development</td></tr>
+          <tr><td>nRF Connect</td><td><code>nordic-semiconductor.nrf-connect</code></td><td>Nordic nRF52840 SDK</td></tr>
+          <tr><td>Python</td><td><code>ms-python.python</code></td><td>Cloud simulator, Kafka tools (TOOL-008)</td></tr>
+          <tr><td>Docker</td><td><code>ms-azuretools.vscode-docker</code></td><td>Cloud lab containers (TOOL-020)</td></tr>
+          <tr><td>Remote - SSH</td><td><code>ms-vscode-remote.remote-ssh</code></td><td>Cloud VM development</td></tr>
+          <tr><td>GitLens</td><td><code>eamodio.gitlens</code></td><td>Git version control (TOOL-011)</td></tr>
+          <tr><td>Terraform</td><td><code>hashicorp.terraform</code></td><td>EKS/GKE/AKS infrastructure</td></tr>
+          <tr><td>Kubernetes</td><td><code>ms-kubernetes-tools.vscode-kubernetes-tools</code></td><td>K8s cluster management</td></tr>
+        </tbody>
+      </table>
+
+      <p>Install all extensions from command line:</p>
+      <pre>code --install-extension ms-vscode.cpptools
+code --install-extension ms-vscode.cmake-tools
+code --install-extension espressif.esp-idf-extension
+code --install-extension nordic-semiconductor.nrf-connect
+code --install-extension ms-python.python
+code --install-extension ms-azuretools.vscode-docker
+code --install-extension ms-vscode-remote.remote-ssh
+code --install-extension hashicorp.terraform
+code --install-extension ms-kubernetes-tools.vscode-kubernetes-tools</pre>
+    </section>
+
+    <section id="settings">
+      <h2>3. Recommended Settings</h2>
+      <p>Open Settings JSON (<kbd>Ctrl+Shift+P</kbd> → "Preferences: Open User Settings (JSON)"):</p>
+      <pre>{
+  "C_Cpp.default.cppStandard": "c++17",
+  "C_Cpp.default.cStandard": "c11",
+  "cmake.generator": "Ninja",
+  "editor.formatOnSave": true,
+  "files.associations": {
+    "*.h": "c",
+    "idf_component.yml": "yaml"
+  },
+  "terminal.integrated.defaultProfile.windows": "PowerShell"
+}</pre>
+    </section>
+
+    <section id="verify" class="verify-box">
+      <h2>4. Verify Installation</h2>
+      <pre>code --version
+# Expected: 1.85.x or later
+
+code --list-extensions | findstr esp-idf
+code --list-extensions | findstr cmake</pre>
+      <div class="success-box">
+        <strong>Success:</strong> VS Code opens, C/C++ extension is active, and <code>code</code> is available in terminal.
+        Next: <a href="esp-idf.html">Install ESP-IDF</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="index.html">← Back to Setup Home</a> &nbsp;|&nbsp; TOOL-001 Visual Studio Code</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCP Cloud Setup — Matter/Thread Training</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Google Cloud Platform (GCP) Setup</h1>
+      <p class="subtitle">GKE, Cloud Run, Artifact Registry — Cloud virtual hardware &amp; Kafka lab</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="index.html">Home</a> &rsaquo; GCP Cloud
+  </nav>
+
+  <main class="container">
+    <div class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#account">Create GCP Project</a></li>
+        <li><a href="#gcloud">Install Google Cloud SDK</a></li>
+        <li><a href="#apis">Enable APIs</a></li>
+        <li><a href="#sa">Service Account</a></li>
+        <li><a href="#deploy">Deploy Training Lab</a></li>
+        <li><a href="#github">GitHub Actions Secrets</a></li>
+        <li><a href="#verify">Verify</a></li>
+      </ol>
+    </div>
+
+    <section id="account">
+      <h2>1. Create GCP Project</h2>
+      <div class="step">
+        <span class="step-number">1</span>
+        <h3>Sign Up &amp; Create Project</h3>
+        <ol>
+          <li>Go to <a href="https://console.cloud.google.com/" target="_blank">console.cloud.google.com</a></li>
+          <li>Sign in with Google account → accept terms</li>
+          <li>Activate free trial ($300 credit for 90 days)</li>
+          <li>Top bar → Select project → <strong>New Project</strong></li>
+          <li>Name: <code>mtt-training-lab</code> → Create</li>
+          <li>Note your <strong>Project ID</strong> (e.g. <code>mtt-training-lab-123456</code>)</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="gcloud">
+      <h2>2. Install Google Cloud SDK (gcloud)</h2>
+      <pre># Windows:
+# Download from https://cloud.google.com/sdk/docs/install
+# Or: winget install Google.CloudSDK
+
+# Linux:
+curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-x86_64.tar.gz
+tar -xf google-cloud-cli-linux-x86_64.tar.gz
+./google-cloud-sdk/install.sh
+
+# macOS:
+brew install --cask google-cloud-sdk
+
+gcloud --version
+gcloud init
+# Select project, region (us-central1), zone (us-central1-a)
+
+gcloud auth login
+gcloud config set project YOUR_PROJECT_ID</pre>
+    </section>
+
+    <section id="apis">
+      <h2>3. Enable Required APIs</h2>
+      <pre>export PROJECT_ID=your-project-id
+gcloud config set project $PROJECT_ID
+
+gcloud services enable \
+  container.googleapis.com \
+  artifactregistry.googleapis.com \
+  run.googleapis.com \
+  compute.googleapis.com \
+  iam.googleapis.com</pre>
+    </section>
+
+    <section id="sa">
+      <h2>4. Create Service Account (for CI/CD)</h2>
+      <pre>gcloud iam service-accounts create mtt-training-sa \
+  --display-name="Matter Training Lab"
+
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member="serviceAccount:mtt-training-sa@${PROJECT_ID}.iam.gserviceaccount.com" \
+  --role="roles/container.admin"
+
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member="serviceAccount:mtt-training-sa@${PROJECT_ID}.iam.gserviceaccount.com" \
+  --role="roles/artifactregistry.admin"
+
+gcloud iam service-accounts keys create gcp-sa-key.json \
+  --iam-account=mtt-training-sa@${PROJECT_ID}.iam.gserviceaccount.com</pre>
+      <div class="warning">
+        Store <code>gcp-sa-key.json</code> securely. Add contents to GitHub secret <code>GCP_SA_KEY</code>. Never commit to Git.
+      </div>
+    </section>
+
+    <section id="deploy">
+      <h2>5. Deploy Training Lab to GCP</h2>
+
+      <h3>Option A — GCE VM + Docker (Recommended for C/C++ app)</h3>
+      <pre>export GCP_PROJECT_ID=your-project-id
+chmod +x cloud/scripts/deploy-gcp-vm.sh
+./cloud/scripts/deploy-gcp-vm.sh
+
+# SSH into VM:
+gcloud compute ssh mtt-cloud-lab --zone=us-central1-a
+git clone &lt;repo-url&gt; && cd matter-thread-training/cloud
+docker compose -f docker-compose.kafka.yml up --build</pre>
+
+      <h3>Option B — GKE + Kafka (Kubernetes hands-on)</h3>
+      <pre>cd terraform/gcp-gke
+terraform init
+terraform apply -var="gcp_project_id=$PROJECT_ID"
+
+gcloud container clusters get-credentials mtt-training-gke \
+  --region us-central1 --project $PROJECT_ID
+
+kubectl apply -k ../../k8s/overlays/gcp</pre>
+
+      <h3>Option C — Cloud Run (Simulator API)</h3>
+      <pre>chmod +x cloud/scripts/deploy-gcp.sh
+export GCP_PROJECT_ID=your-project-id
+./cloud/scripts/deploy-gcp.sh
+
+# Test:
+curl https://&lt;cloud-run-url&gt;/health</pre>
+
+      <div class="note">
+        Environment variables for reference app (GCE VM):
+        <pre>export MTT_CLOUD_PROVIDER=gcp
+export MTT_CLOUD_HOST=&lt;vm-external-ip&gt;
+export MTT_CLOUD_PORT=8080</pre>
+      </div>
+    </section>
+
+    <section id="github">
+      <h2>6. GitHub Actions Auto-Deploy</h2>
+      <table class="data-table">
+        <thead><tr><th>Secret / Variable</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td><code>GCP_PROJECT_ID</code></td><td>Your project ID</td></tr>
+          <tr><td><code>GCP_SA_KEY</code></td><td>Service account JSON key</td></tr>
+          <tr><td><code>GCP_REGION</code> (variable)</td><td><code>us-central1</code></td></tr>
+        </tbody>
+      </table>
+      <p>Run: Actions → <strong>Deploy — GCP GKE + Kafka</strong> → <code>apply</code></p>
+    </section>
+
+    <section id="verify" class="verify-box">
+      <h2>7. Verify GCP Setup</h2>
+      <pre>gcloud auth list
+gcloud container clusters list
+kubectl get nodes
+curl http://&lt;vm-ip&gt;:8080/health</pre>
+      <div class="success-box">
+        GCP lab ready. Also see: <a href="aws-cloud.html">AWS Setup</a> |
+        <a href="azure-cloud.html">Azure Setup</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="index.html">← Back to Setup Home</a></p>
+    </div>
+  </footer>
+</body>
+</html>

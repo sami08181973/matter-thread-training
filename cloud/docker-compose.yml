@@ -1,0 +1,54 @@
+# =============================================================================
+# Matter-over-Thread Cloud Lab — Docker Compose (no physical hardware)
+# Run locally, on AWS EC2, or GCP Compute Engine VM
+# =============================================================================
+
+services:
+  simulator:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.simulator
+    image: mtt-simulator:latest
+    container_name: mtt-simulator
+    ports:
+      - "8080:8080"
+    environment:
+      MTT_CLOUD_PROVIDER: local
+      PORT: "8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  matter-app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.app
+    image: mtt-reference-app:latest
+    container_name: mtt-reference-app
+    depends_on:
+      simulator:
+        condition: service_healthy
+    environment:
+      MTT_CLOUD_HOST: simulator
+      MTT_CLOUD_PORT: "8080"
+      MTT_DEVICE_ID: virtual-esp32-001
+      MTT_CLOUD_PROVIDER: local
+      MTT_CONTROLLER_ADDR: chip-tool.cloud-lab.local
+    restart: "no"
+
+  commission-tool:
+    image: python:3.11-slim
+    container_name: mtt-commission-tool
+    working_dir: /tools
+    volumes:
+      - ../tools:/tools:ro
+    depends_on:
+      simulator:
+        condition: service_healthy
+    command: python commission_sim.py --method qr
+    profiles:
+      - tools

@@ -1,0 +1,42 @@
+# Build outputs
+build/
+cmake-build-*/
+
+# Logs and runtime artifacts
+*.log
+mtt_reference.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Secrets and local env
+.env
+*.pem
+gcp-sa-key.json
+*-sa-key.json
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+tfplan
+
+# Go
+kafka/go/kafka-go-client
+kafka/go/kafka-go-client.exe
+
+# Java
+kafka/java/target/
+
+# OS
+.DS_Store
+Thumbs.db

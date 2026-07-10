@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS Cloud Setup — Matter/Thread Training</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Amazon Web Services (AWS) Setup</h1>
+      <p class="subtitle">EKS, ECS, ECR — Cloud virtual hardware &amp; Kafka/Kubernetes lab</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="index.html">Home</a> &rsaquo; AWS Cloud
+  </nav>
+
+  <main class="container">
+    <div class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#account">Create AWS Account</a></li>
+        <li><a href="#cli">Install AWS CLI</a></li>
+        <li><a href="#iam">IAM User &amp; Permissions</a></li>
+        <li><a href="#terraform">Install Terraform &amp; kubectl</a></li>
+        <li><a href="#deploy">Deploy Training Lab</a></li>
+        <li><a href="#github">GitHub Actions Secrets</a></li>
+        <li><a href="#verify">Verify</a></li>
+      </ol>
+    </div>
+
+    <section id="account">
+      <h2>1. Create AWS Account</h2>
+      <div class="step">
+        <span class="step-number">1</span>
+        <h3>Sign Up</h3>
+        <ol>
+          <li>Go to <a href="https://aws.amazon.com/" target="_blank">aws.amazon.com</a> → Create an AWS Account</li>
+          <li>Provide email, password, account name</li>
+          <li>Add payment method (Free Tier covers t3.micro / limited EKS for 12 months)</li>
+          <li>Verify identity by phone</li>
+          <li>Select <strong>Basic Support</strong> plan</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="cli">
+      <h2>2. Install AWS CLI v2</h2>
+      <pre># Windows (PowerShell):
+msiexec.exe /i https://awscli.amazonaws.com/AWSCLIV2.msi
+
+# Linux:
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
+unzip awscliv2.zip && sudo ./aws/install
+
+# macOS:
+brew install awscli
+
+aws --version
+# Expected: aws-cli/2.x.x</pre>
+
+      <div class="step">
+        <span class="step-number">2</span>
+        <h3>Configure Credentials</h3>
+        <pre>aws configure
+# AWS Access Key ID:     [from IAM console]
+# AWS Secret Access Key: [from IAM console]
+# Default region:        us-east-1
+# Default output format: json
+
+aws sts get-caller-identity</pre>
+      </div>
+    </section>
+
+    <section id="iam">
+      <h2>3. IAM User &amp; Permissions</h2>
+      <ol>
+        <li>AWS Console → IAM → Users → <strong>Create user</strong></li>
+        <li>Username: <code>mtt-training-lab</code></li>
+        <li>Attach policies (training lab — use scoped policies in production):
+          <ul>
+            <li><code>AmazonEKSClusterPolicy</code></li>
+            <li><code>AmazonEC2FullAccess</code></li>
+            <li><code>AmazonECR-FullAccess</code></li>
+            <li><code>IAMFullAccess</code> (for EKS node roles)</li>
+          </ul>
+        </li>
+        <li>Security credentials → Create access key → CLI</li>
+        <li>Save Access Key ID and Secret Access Key securely</li>
+      </ol>
+    </section>
+
+    <section id="terraform">
+      <h2>4. Install Terraform &amp; kubectl</h2>
+      <pre># Windows:
+winget install Hashicorp.Terraform
+winget install Kubernetes.kubectl
+
+# Linux:
+wget -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+sudo apt-get update && sudo apt-get install -y terraform kubectl
+
+terraform --version   # Requires 1.5+
+kubectl version --client</pre>
+    </section>
+
+    <section id="deploy">
+      <h2>5. Deploy Training Lab to AWS</h2>
+
+      <h3>Option A — ECS Fargate (Simplest)</h3>
+      <pre>cd matter-thread-training
+chmod +x cloud/scripts/deploy-aws.sh
+export AWS_REGION=us-east-1
+./cloud/scripts/deploy-aws.sh</pre>
+
+      <h3>Option B — EKS + Kafka (Kubernetes hands-on)</h3>
+      <pre>cd matter-thread-training/terraform/aws-eks
+terraform init
+terraform apply
+
+# Configure kubectl
+aws eks update-kubeconfig --region us-east-1 --name mtt-training-eks
+
+# Deploy K8s manifests
+kubectl apply -k ../../k8s/overlays/aws
+kubectl -n matter-training get pods</pre>
+
+      <h3>Option C — Docker Compose on EC2</h3>
+      <pre># Launch Ubuntu 22.04 EC2 (t3.small), SSH in:
+sudo apt-get update && sudo apt-get install -y docker.io docker-compose-plugin git
+git clone &lt;your-repo-url&gt;
+cd matter-thread-training/cloud
+docker compose -f docker-compose.kafka.yml up --build</pre>
+
+      <div class="note">
+        Set environment variables for the C/C++ reference app:
+        <pre>export MTT_CLOUD_PROVIDER=aws
+export MTT_CLOUD_HOST=&lt;alb-dns-name&gt;
+export MTT_CLOUD_PORT=8080
+export MTT_DEVICE_ID=virtual-esp32-001</pre>
+      </div>
+    </section>
+
+    <section id="github">
+      <h2>6. GitHub Actions Auto-Deploy</h2>
+      <p>In GitHub repo → Settings → Secrets and variables → Actions:</p>
+      <table class="data-table">
+        <thead><tr><th>Secret</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td><code>AWS_ACCESS_KEY_ID</code></td><td>IAM access key</td></tr>
+          <tr><td><code>AWS_SECRET_ACCESS_KEY</code></td><td>IAM secret key</td></tr>
+          <tr><td><code>AWS_ACCOUNT_ID</code></td><td>12-digit account ID</td></tr>
+        </tbody>
+      </table>
+      <p>Variable: <code>AWS_REGION</code> = <code>us-east-1</code></p>
+      <p>Run: Actions → <strong>Deploy — AWS EKS + Kafka</strong> → Run workflow → <code>apply</code></p>
+    </section>
+
+    <section id="verify" class="verify-box">
+      <h2>7. Verify AWS Setup</h2>
+      <pre>aws sts get-caller-identity
+aws eks list-clusters --region us-east-1
+curl http://&lt;alb-dns&gt;:8080/health
+
+# Expected health response:
+# {"status":"ok","service":"vhw-cloud-simulator","kafka":true}</pre>
+      <div class="success-box">
+        AWS lab ready. Also see: <a href="gcp-cloud.html">GCP Setup</a> |
+        <a href="azure-cloud.html">Azure Setup</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><a href="index.html">← Back to Setup Home</a> &nbsp;|&nbsp; TOOL-019 Ubuntu &nbsp;|&nbsp; TOOL-020 Docker</p>
+    </div>
+  </footer>
+</body>
+</html>

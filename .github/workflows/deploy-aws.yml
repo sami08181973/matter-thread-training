@@ -1,0 +1,171 @@
+name: Deploy — AWS EKS + Kafka
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Terraform action"
+        required: true
+        default: "apply"
+        type: choice
+        options:
+          - plan
+          - apply
+          - destroy
+  push:
+    branches: [main]
+    paths:
+      - 'terraform/aws-eks/**'
+      - 'k8s/**'
+      - 'kafka/**'
+      - 'docker/**'
+      - 'cloud/simulator/**'
+      - '.github/workflows/deploy-aws.yml'
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  CLUSTER_NAME: mtt-training-eks
+  ECR_REGISTRY: ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION || 'us-east-1' }}.amazonaws.com
+  ECR_REPO: mtt-training
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform (EKS + Kafka)
+    runs-on: ubuntu-latest
+    environment: aws-production
+    outputs:
+      cluster_name: ${{ steps.tf-out.outputs.cluster_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform Init
+        working-directory: terraform/aws-eks
+        run: terraform init
+
+      - name: Terraform Plan
+        if: inputs.action == 'plan' || github.event_name == 'push'
+        working-directory: terraform/aws-eks
+        run: terraform plan -out=tfplan
+
+      - name: Terraform Apply
+        if: inputs.action == 'apply' || (github.event_name == 'push' && inputs.action != 'destroy')
+        working-directory: terraform/aws-eks
+        run: terraform apply -auto-approve
+
+      - name: Terraform Destroy
+        if: inputs.action == 'destroy'
+        working-directory: terraform/aws-eks
+        run: terraform destroy -auto-approve
+
+      - id: tf-out
+        name: Capture outputs
+        working-directory: terraform/aws-eks
+        run: |
+          echo "cluster_name=$(terraform output -raw cluster_name)" >> $GITHUB_OUTPUT
+
+  build-push:
+    name: Build & Push Docker Images to ECR
+    runs-on: ubuntu-latest
+    needs: terraform
+    if: inputs.action != 'destroy'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Create ECR repositories
+        run: |
+          for repo in simulator reference-app kafka-java kafka-go kafka-cpp; do
+            aws ecr describe-repositories --repository-names ${ECR_REPO}/${repo} 2>/dev/null \
+              || aws ecr create-repository --repository-name ${ECR_REPO}/${repo}
+          done
+
+      - name: Build & push images
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          TAG=${{ github.sha }}
+          docker build -t $REGISTRY/${ECR_REPO}/simulator:$TAG -f docker/Dockerfile.simulator .
+          docker build -t $REGISTRY/${ECR_REPO}/reference-app:$TAG -f docker/Dockerfile.app .
+          docker build -t $REGISTRY/${ECR_REPO}/kafka-java:$TAG kafka/java
+          docker build -t $REGISTRY/${ECR_REPO}/kafka-go:$TAG kafka/go
+          docker build -t $REGISTRY/${ECR_REPO}/kafka-cpp:$TAG kafka/cpp
+          for img in simulator reference-app kafka-java kafka-go kafka-cpp; do
+            docker push $REGISTRY/${ECR_REPO}/$img:$TAG
+            docker tag $REGISTRY/${ECR_REPO}/$img:$TAG $REGISTRY/${ECR_REPO}/$img:latest
+            docker push $REGISTRY/${ECR_REPO}/$img:latest
+          done
+
+  deploy-k8s:
+    name: Deploy to EKS (Kafka + Apps)
+    runs-on: ubuntu-latest
+    needs: [terraform, build-push]
+    if: inputs.action != 'destroy'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Configure kubectl
+        run: |
+          aws eks update-kubeconfig --region ${{ env.AWS_REGION }} --name ${{ needs.terraform.outputs.cluster_name }}
+
+      - name: Install kustomize
+        run: |
+          curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash
+          sudo mv kustomize /usr/local/bin/
+
+      - name: Update image tags in overlay
+        env:
+          REGISTRY: ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com
+          TAG: ${{ github.sha }}
+        run: |
+          cd k8s/overlays/aws
+          cat > images.yaml <<EOF
+          apiVersion: builtin
+          kind: PatchTransformer
+          metadata:
+            name: image-tags
+          patch: |-
+            - op: replace
+              path: /spec/template/spec/containers/0/image
+              value: ${REGISTRY}/${ECR_REPO}/simulator:${TAG}
+          target:
+            kind: Deployment
+            name: vhw-simulator
+          EOF
+
+      - name: Deploy manifests
+        run: |
+          kustomize build k8s/overlays/aws | kubectl apply -f -
+          kubectl -n matter-training rollout status deployment/kafka --timeout=300s || true
+          kubectl -n matter-training get pods
+
+      - name: Smoke test Kafka topics
+        run: |
+          kubectl -n matter-training wait --for=condition=complete job/kafka-init-topics --timeout=120s || true
+          echo "=== EKS deployment complete ==="

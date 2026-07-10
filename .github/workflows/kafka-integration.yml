@@ -1,0 +1,53 @@
+name: Integration — Kafka Clients
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'kafka/**'
+      - 'cloud/docker-compose.kafka.yml'
+
+jobs:
+  kafka-integration:
+    name: Kafka Java + Go + C++ Integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start Kafka stack
+        run: |
+          docker compose -f cloud/docker-compose.kafka.yml up -d zookeeper kafka kafka-init
+          sleep 50
+
+      - name: Publish & consume — Java
+        run: |
+          docker build -t mtt-kafka-java kafka/java
+          docker run --rm --network cloud_default \
+            -e KAFKA_BOOTSTRAP_SERVERS=kafka:29092 \
+            -e KAFKA_MODE=produce \
+            -e KAFKA_TOPIC=matter.telemetry \
+            mtt-kafka-java
+          timeout 30 docker run --rm --network cloud_default \
+            -e KAFKA_BOOTSTRAP_SERVERS=kafka:29092 \
+            -e KAFKA_TOPIC=matter.telemetry \
+            mtt-kafka-java || true
+
+      - name: Publish & consume — Go
+        run: |
+          docker build -t mtt-kafka-go kafka/go
+          docker run --rm --network cloud_default \
+            -e KAFKA_BOOTSTRAP_SERVERS=kafka:29092 \
+            -e KAFKA_MODE=produce \
+            mtt-kafka-go
+
+      - name: Publish — C++
+        run: |
+          docker build -t mtt-kafka-cpp kafka/cpp
+          docker run --rm --network cloud_default \
+            -e KAFKA_BOOTSTRAP_SERVERS=kafka:29092 \
+            -e KAFKA_MODE=produce \
+            mtt-kafka-cpp
+
+      - name: Cleanup
+        if: always()
+        run: docker compose -f cloud/docker-compose.kafka.yml down -v

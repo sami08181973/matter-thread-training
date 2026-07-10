@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vhw-simulator
+  namespace: matter-training
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vhw-simulator
+  template:
+    metadata:
+      labels:
+        app: vhw-simulator
+    spec:
+      containers:
+        - name: simulator
+          image: mtt-simulator:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vhw-simulator
+  namespace: matter-training
+spec:
+  selector:
+    app: vhw-simulator
+  ports:
+    - port: 8080
+      targetPort: 8080
+  type: ClusterIP
