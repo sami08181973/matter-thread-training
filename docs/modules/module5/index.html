@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="../../install/assets/style.css">
   <link rel="stylesheet" href="../module1/assets/module1.css">
   <link rel="stylesheet" href="assets/module5.css">
+  <link rel="stylesheet" href="../assets/diagrams.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
 </head>
 <body>
   <div class="copyright-watermark" aria-hidden="true">Embedded AI Design Labs Pvt Ltd</div>
@@ -54,6 +56,7 @@
         <li><a href="#smart-building">Smart Building Mesh Design</a></li>
         <li><a href="#topology-gui">Interactive Topology GUI</a></li>
         <li><a href="#analyzer">Packet Analyzer</a></li>
+        <li><a href="#diagrams">Diagrams &amp; API Reference</a></li>
         <li><a href="#lab">Lab, Source Code &amp; Tests</a></li>
       </ol>
     </nav>
@@ -120,6 +123,13 @@
       <p>Run: <code>python tools/module1_wireshark_demo.py --demo</code></p>
     </section>
 
+    <section id="diagrams">
+      <h2>Technical Diagrams &amp; API Reference</h2>
+      <p>Thread mesh topology, MLE attach, failover behaviour, and Module 5 APIs.
+        <a href="../matter-architecture.html">Overall Matter architecture →</a></p>
+      <div id="module-diagrams" aria-live="polite"><p>Loading diagrams…</p></div>
+    </section>
+
     <section id="lab" class="lab-steps">
       <h2>8. Lab Exercise, Source Code &amp; Tests</h2>
       <ol>
@@ -151,5 +161,7 @@
     </div>
   </footer>
   <script src="assets/module5.js"></script>
+  <script src="assets/diagrams.js"></script>
+  <script src="../assets/diagram-loader.js"></script>
 </body>
 </html>

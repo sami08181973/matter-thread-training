@@ -1,0 +1,198 @@
+<!--
+  Copyright (c) 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.
+  Author: Muhammad Samiullah (CTO), Embedded AI Design Labs Pvt Ltd
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matter-over-Thread — Overall System Architecture | Embedded AI Design Labs Pvt Ltd</title>
+  <link rel="stylesheet" href="../install/assets/style.css">
+  <link rel="stylesheet" href="assets/diagrams.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="assets/mermaid-init.js" defer></script>
+</head>
+<body>
+  <div class="copyright-watermark" aria-hidden="true">Embedded AI Design Labs Pvt Ltd</div>
+  <header class="site-header">
+    <div class="container">
+      <h1>Matter-over-Thread — Overall System Architecture</h1>
+      <p class="subtitle">Reference diagrams for Modules 1–8 training curriculum</p>
+    </div>
+  </header>
+
+  <nav class="breadcrumb container">
+    <a href="../install/index.html">Home</a> &rsaquo;
+    <a href="index.html">Training Modules</a> &rsaquo; Matter Architecture
+  </nav>
+
+  <main class="container">
+    <section class="diagram-nav-banner">
+      <strong>Module diagram pages:</strong>
+      <a href="module1/index.html#diagrams">M1</a> ·
+      <a href="module2/index.html#diagrams">M2</a> ·
+      <a href="module3/index.html#diagrams">M3</a> ·
+      <a href="module4/index.html#diagrams">M4</a> ·
+      <a href="module5/index.html#diagrams">M5</a> ·
+      <a href="module6/index.html#diagrams">M6</a> ·
+      <a href="module7/index.html#diagrams">M7</a> ·
+      <a href="module8/index.html#diagrams">M8</a>
+    </section>
+
+    <section id="overall-stack" class="diagram-section">
+      <h2>1. Matter Protocol Stack (Overall)</h2>
+      <p>Unified IP application layer over Wi-Fi, Thread, or Ethernet. BLE is commissioning-only.</p>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+flowchart TB
+  subgraph APP["Application Layer"]
+    CTRL[Matter Controller\nCHIP Tool / Mobile / Cloud]
+    DEV[Device Firmware\nClusters + Attributes]
+  end
+  subgraph MAT["Matter Layer"]
+    IM[Interaction Model\nRead / Write / Invoke / Subscribe]
+    DM[Data Model\nNode → Endpoint → Cluster]
+    SEC[Security\nPASE / CASE / ACL / Attestation]
+    COM[Commissioning\nQR / Manual / BLE]
+    OTA[OTA Provider / Requestor]
+  end
+  subgraph TRANS["Transport Layer"]
+    UDP[UDP Port 5540\nIPv6]
+    BLE[BLE\nCommissioning only]
+  end
+  subgraph NET["Network Layer"]
+    WIFI[Wi-Fi]
+    TH[Thread 802.15.4 Mesh]
+    ETH[Ethernet]
+    OTBR[OpenThread Border Router]
+  end
+  CTRL --> IM
+  DEV --> IM
+  IM --> DM
+  IM --> SEC
+  COM --> SEC
+  OTA --> SEC
+  IM --> UDP
+  COM --> BLE
+  UDP --> TH
+  UDP --> WIFI
+  UDP --> ETH
+  TH --> OTBR
+  OTBR --> WIFI
+        </pre>
+      </div>
+    </section>
+
+    <section id="thread-matter" class="diagram-section">
+      <h2>2. Matter-over-Thread Deployment Architecture</h2>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+flowchart LR
+  subgraph Cloud["Cloud / Training Lab"]
+    VHW[Virtual HW Simulator\nlocalhost:8080]
+    KAFKA[Kafka Telemetry]
+  end
+  subgraph Home["Smart Home"]
+    CTRL2[Matter Controller]
+    OTBR2[Raspberry Pi OTBR\neth0 ⇄ wpan0]
+    LIGHT[Smart Light\nESP32/nRF]
+    PLUG[Smart Plug]
+    SENSOR[Env Sensor]
+  end
+  CTRL2 -->|CASE UDP :5540| OTBR2
+  OTBR2 -->|Thread fd00::/64| LIGHT
+  OTBR2 --> PLUG
+  OTBR2 --> SENSOR
+  LIGHT -.-> VHW
+  PLUG -.-> VHW
+  SENSOR -.-> VHW
+  VHW --> KAFKA
+        </pre>
+      </div>
+    </section>
+
+    <section id="commissioning-seq" class="diagram-section">
+      <h2>3. End-to-End Commissioning Sequence (Modules 3, 7, 8)</h2>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as Matter Controller
+  participant D as Device (ESP32/VHW)
+  participant T as Thread Network
+  C->>D: BLE discovery (discriminator, VID/PID)
+  C->>D: PASE session (setup PIN / SPAKE2+)
+  C->>D: Commissioning commands (network creds)
+  D->>T: Thread attach (MLE)
+  C->>D: CASE session (NOC certificates)
+  Note over C,D: Operational phase — encrypted UDP :5540
+  C->>D: Invoke cluster command (e.g. On/Off)
+  D-->>C: Report attribute / ACK
+        </pre>
+      </div>
+    </section>
+
+    <section id="security-states" class="diagram-section">
+      <h2>4. Security Session State Machine (Module 7)</h2>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+stateDiagram-v2
+  [*] --> Uncommissioned
+  Uncommissioned --> PASE_Active: BLE + setup PIN
+  PASE_Active --> Commissioning: fabric credentials
+  Commissioning --> CASE_Active: NOC exchange
+  CASE_Active --> Operational: ACL applied
+  Operational --> Operational: encrypt/decrypt messages
+  Operational --> OTA_Download: OTA trigger
+  OTA_Download --> OTA_Verify: SHA-256 check
+  OTA_Verify --> OTA_Apply: bank swap
+  OTA_Apply --> Operational: reboot
+  PASE_Active --> Failed: PIN mismatch
+  OTA_Verify --> Failed: integrity error
+        </pre>
+      </div>
+    </section>
+
+    <section id="curriculum-map" class="diagram-section">
+      <h2>5. Training Curriculum Map (Modules 1–8)</h2>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+flowchart LR
+  M1[M1 IoT &amp; Matter] --> M2[M2 Data Model]
+  M2 --> M3[M3 Commissioning]
+  M3 --> M4[M4 Embedded Dev]
+  M4 --> M5[M5 Thread Fundamentals]
+  M5 --> M6[M6 Network Formation]
+  M6 --> M7[M7 Security OTA Debug]
+  M7 --> M8[M8 Capstone Smart Home]
+        </pre>
+      </div>
+    </section>
+
+    <section id="core-api" class="diagram-section">
+      <h2>6. Core Training API Layers</h2>
+      <table class="data-table api-table">
+        <thead><tr><th>Layer</th><th>Header / Module</th><th>Key Functions</th></tr></thead>
+        <tbody>
+          <tr><td>Data Model</td><td><code>matter/matter_data_model.h</code></td><td><code>matter_node_init</code>, <code>matter_node_add_endpoint</code></td></tr>
+          <tr><td>Interaction</td><td><code>matter/matter_interaction.h</code></td><td><code>matter_interaction_invoke_command</code>, <code>matter_interaction_read_attribute</code></td></tr>
+          <tr><td>Commissioning</td><td><code>matter/matter_commissioning.h</code></td><td><code>matter_commission_start</code>, <code>matter_commission_complete</code></td></tr>
+          <tr><td>Security</td><td><code>security/matter_security.h</code></td><td><code>matter_security_pase_establish</code>, <code>matter_security_case_establish</code></td></tr>
+          <tr><td>Thread</td><td><code>thread/thread_network.h</code></td><td><code>thread_network_start</code>, <code>thread_network_join_device</code></td></tr>
+          <tr><td>OTBR</td><td><code>thread/thread_otbr.h</code></td><td><code>thread_otbr_start</code>, <code>thread_otbr_attach_device</code></td></tr>
+          <tr><td>OTA</td><td><code>ota/matter_ota.h</code></td><td><code>matter_ota_start</code>, <code>matter_ota_verify_integrity</code></td></tr>
+          <tr><td>Virtual HW</td><td><code>virtual_hw/vhw_gpio.h</code></td><td><code>vhw_gpio_init</code>, <code>vhw_sensor_read</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="copyright-notice">&copy; 2026 Embedded AI Design Labs Pvt Ltd. All rights reserved.</p>
+      <p><a href="index.html">All Modules</a></p>
+    </div>
+  </footer>
+</body>
+</html>

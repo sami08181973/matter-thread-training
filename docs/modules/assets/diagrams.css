@@ -1,0 +1,72 @@
+/* Shared diagram styles — Modules 1–8 | Embedded AI Design Labs Pvt Ltd */
+
+.diagram-section {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  background: var(--surface-alt, #f8f9fb);
+  border-radius: 8px;
+  border: 1px solid var(--border, #e0e4ea);
+}
+
+.diagram-section h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  color: var(--heading, #1a2b4a);
+}
+
+.diagram-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #e8ecf0;
+}
+
+.diagram-wrap .mermaid {
+  display: flex;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.diagram-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .diagram-grid { grid-template-columns: 1fr; }
+}
+
+.api-table caption {
+  caption-side: top;
+  font-weight: 600;
+  text-align: left;
+  padding-bottom: 0.5rem;
+}
+
+.api-table code {
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.diagram-nav-banner {
+  background: linear-gradient(135deg, #1a2b4a 0%, #2c5282 100%);
+  color: #fff;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.diagram-nav-banner a {
+  color: #90cdf4;
+}
+
+.matter-stack-ref {
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  background: #edf2f7;
+  border-left: 4px solid #2b6cb0;
+  margin-bottom: 1.5rem;
+}

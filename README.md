@@ -52,6 +52,7 @@ docs/modules/module6/index.html  ← Module 6: Thread Network Formation & Commun
 docs/modules/module7/index.html  ← Module 7: Security, OTA & Debugging
 docs/modules/module8/index.html  ← Module 8: Capstone Smart Home Solution
 docs/modules/index.html          ← Training module catalog
+docs/modules/matter-architecture.html ← Overall Matter stack diagrams (M1–M8)
 docs/install/vscode.html         ← VS Code (TOOL-001)
 docs/install/esp-idf.html        ← ESP-IDF (TOOL-003)
 docs/install/nordic-sdk.html     ← Nordic SDK (TOOL-004, TOOL-017)
