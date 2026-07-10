@@ -3,6 +3,9 @@
  * @brief   Matter Interaction Model dispatcher
  * @req     MAT-REQ-007
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #include "matter/matter_interaction.h"

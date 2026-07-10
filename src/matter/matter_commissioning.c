@@ -3,6 +3,9 @@
  * @brief   Matter commissioning with QR Code and Manual Pairing Code support
  * @req     MAT-REQ-008, MAT-REQ-009
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #include "matter/matter_commissioning.h"

@@ -2,6 +2,9 @@
  * @file    mtt_cloud_config.c
  * @brief   Load AWS/GCP/local cloud configuration from environment
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #include "mtt_cloud_config.h"

@@ -3,6 +3,9 @@
  * @brief   Virtual GPIO API for cloud-based embedded Matter training
  * @req     MAT-REQ-016
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #ifndef VHW_GPIO_H

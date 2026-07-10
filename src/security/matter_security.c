@@ -4,6 +4,9 @@
  * @req     MAT-REQ-010, MAT-REQ-011, MAT-REQ-027..029
  * @tool    TOOL-012
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #include "security/matter_security.h"

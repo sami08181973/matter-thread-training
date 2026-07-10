@@ -1,3 +1,6 @@
+> **Copyright (c) 2026 Embedded AI Design labs Pvt Ltd.** All rights reserved.  
+> **Author:** Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+
 # Kafka, Kubernetes & GitHub Actions CI/CD
 
 Hands-on training for **Apache Kafka** with **Java**, **Go**, and **C/C++** clients deployed on **Kubernetes** via **Terraform** to **AWS EKS** or **GCP GKE** — no physical hardware.

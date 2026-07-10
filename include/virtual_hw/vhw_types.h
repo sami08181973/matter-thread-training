@@ -8,6 +8,9 @@
  * @req     MAT-REQ-016, MAT-REQ-017, MAT-REQ-018
  * @tool    TOOL-014, TOOL-016, TOOL-017, TOOL-020
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #ifndef VHW_TYPES_H

@@ -1,3 +1,8 @@
+# =============================================================================
+# Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+# Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+# =============================================================================
+
 cmake_minimum_required(VERSION 3.20)
 project(mtt_kafka_cpp VERSION 1.0.0 LANGUAGES CXX)
 

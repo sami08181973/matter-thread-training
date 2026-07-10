@@ -1,3 +1,6 @@
+> **Copyright (c) 2026 Embedded AI Design labs Pvt Ltd.** All rights reserved.  
+> **Author:** Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+
 # Cloud Deployment Guide (AWS / GCP — No Physical Hardware)
 
 This guide explains how to run the Matter-over-Thread training lab entirely in the cloud without ESP32, nRF52840, or Raspberry Pi hardware.

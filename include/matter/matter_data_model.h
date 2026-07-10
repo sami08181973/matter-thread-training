@@ -3,6 +3,9 @@
  * @brief   Matter data model: Nodes, Endpoints, Clusters, Attributes, Commands, Events
  * @req     MAT-REQ-005, MAT-REQ-006
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #ifndef MATTER_DATA_MODEL_H

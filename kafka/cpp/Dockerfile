@@ -1,3 +1,8 @@
+# =============================================================================
+# Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+# Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+# =============================================================================
+
 FROM ubuntu:22.04 AS builder
 
 ENV DEBIAN_FRONTEND=noninteractive

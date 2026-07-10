@@ -1,4 +1,9 @@
 # =============================================================================
+# Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+# Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+# =============================================================================
+
+# =============================================================================
 # Docker build environment for Matter-over-Thread cloud virtual hardware lab
 # Tools: TOOL-019, TOOL-020, TOOL-009, TOOL-010
 # Requirements: MAT-REQ-012, MAT-REQ-013

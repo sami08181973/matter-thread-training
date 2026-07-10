@@ -3,6 +3,9 @@
  * @brief   Thread mesh networking configuration and role management
  * @req     MAT-REQ-019, MAT-REQ-020, MAT-REQ-021, MAT-REQ-022, MAT-REQ-023
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #ifndef THREAD_NETWORK_H

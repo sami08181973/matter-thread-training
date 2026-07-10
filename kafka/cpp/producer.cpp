@@ -7,6 +7,9 @@
  * @req     MAT-REQ-018, MAT-REQ-032
  * @tool    Apache Kafka, librdkafka
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #include <librdkafka/rdkafkacpp.h>

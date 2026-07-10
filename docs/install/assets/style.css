@@ -1,3 +1,8 @@
+/* =============================================================================
+ * Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+ * ============================================================================= */
+
 /* Matter/Thread Training — Installation Guide Styles */
 :root {
   --primary: #1a56db;
@@ -241,4 +246,36 @@ p code, li code, td code {
 @media (max-width: 600px) {
   .card-grid { grid-template-columns: 1fr; }
   .data-table { font-size: 0.8rem; }
+}
+
+/* Copyright watermark — Embedded AI Design labs Pvt Ltd */
+.copyright-watermark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-35deg);
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #1a56db;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 9999;
+  white-space: nowrap;
+  user-select: none;
+  letter-spacing: 0.05em;
+}
+
+.copyright-notice,
+.author-notice {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 0.25rem 0;
+}
+
+.author-notice {
+  font-style: italic;
+}
+
+@media print {
+  .copyright-watermark { opacity: 0.08; }
 }

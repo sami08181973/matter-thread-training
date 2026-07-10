@@ -1,4 +1,9 @@
 # =============================================================================
+# Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+# Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+# =============================================================================
+
+# =============================================================================
 # AWS EC2 quick-deploy (single VM + Docker Compose) — simplest training path
 # =============================================================================
 param(

@@ -3,6 +3,9 @@
  * @brief   Matter security: CASE, PASE, certificates, encrypted sessions
  * @req     MAT-REQ-010, MAT-REQ-011, MAT-REQ-027, MAT-REQ-028, MAT-REQ-029
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #ifndef MATTER_SECURITY_H

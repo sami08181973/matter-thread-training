@@ -3,6 +3,9 @@
  * @brief   Matter data model implementation
  * @req     MAT-REQ-005, MAT-REQ-006
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #include "matter/matter_data_model.h"

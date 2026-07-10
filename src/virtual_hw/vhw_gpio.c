@@ -8,6 +8,9 @@
  * @req     MAT-REQ-016
  * @tool    TOOL-014, TOOL-016, TOOL-020
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #include "virtual_hw/vhw_gpio.h"

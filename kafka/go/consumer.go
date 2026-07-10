@@ -1,3 +1,9 @@
+// =============================================================================
+// Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+// Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+// Unauthorized copying, distribution, or modification is strictly prohibited.
+// =============================================================================
+
 /**
  * @file    consumer.go
  * @brief   Matter commissioning events Kafka consumer (Go)

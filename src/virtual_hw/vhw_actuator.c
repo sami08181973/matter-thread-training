@@ -3,6 +3,9 @@
  * @brief   Virtual actuator control via Matter command mapping
  * @req     MAT-REQ-018
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #include "virtual_hw/vhw_actuator.h"

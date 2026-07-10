@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 # =============================================================================
+# Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+# Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+# =============================================================================
+
+# =============================================================================
 # Deploy Matter/Thread cloud lab to GCP Cloud Run
 # No physical hardware required
 # =============================================================================

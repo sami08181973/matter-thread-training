@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# =============================================================================
+# Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+# Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+# Unauthorized copying, distribution, or modification is strictly prohibited.
+# =============================================================================
+
 """
 Matter Commissioning Simulator for Cloud Virtual Hardware Lab
 =============================================================

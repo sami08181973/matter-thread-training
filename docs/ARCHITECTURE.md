@@ -1,3 +1,6 @@
+> **Copyright (c) 2026 Embedded AI Design labs Pvt Ltd.** All rights reserved.  
+> **Author:** Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+
 # Matter & Thread Architecture Reference
 
 ## MAT-REQ-001: IoT Connectivity Technologies

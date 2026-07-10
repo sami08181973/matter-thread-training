@@ -3,6 +3,9 @@
  * @brief   Thread mesh network simulation for cloud virtual hardware lab
  * @req     MAT-REQ-019..023, MAT-REQ-025, MAT-REQ-026
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #include "thread/thread_network.h"

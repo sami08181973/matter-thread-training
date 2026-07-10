@@ -1,3 +1,6 @@
+> **Copyright (c) 2026 Embedded AI Design labs Pvt Ltd.** All rights reserved.  
+> **Author:** Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+
 # Requirements Traceability Matrix
 
 Flat requirement IDs mapped to source artifacts for architecture documents, unit tests, integration tests, verification plans, and compliance documentation.

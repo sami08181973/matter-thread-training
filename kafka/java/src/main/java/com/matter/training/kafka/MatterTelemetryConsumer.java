@@ -1,3 +1,8 @@
+/**
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+ */
+
 package com.matter.training.kafka;
 
 import com.google.gson.JsonObject;

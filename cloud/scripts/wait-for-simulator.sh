@@ -1,5 +1,10 @@
 #!/bin/bash
 # =============================================================================
+# Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+# Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+# =============================================================================
+
+# =============================================================================
 # Wait for cloud virtual hardware simulator to become healthy
 # Used by Docker entrypoint before starting mtt_reference_app
 # =============================================================================

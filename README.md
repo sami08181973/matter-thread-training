@@ -1,3 +1,6 @@
+> **Copyright (c) 2026 Embedded AI Design labs Pvt Ltd.** All rights reserved.  
+> **Author:** Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+
 # Matter-over-Thread Cloud Virtual Hardware Training
 
 Professional reference application for **Matter & Thread Protocol** training using **cloud-hosted virtual hardware** instead of physical boards. All source modules include full function banners, block comments, and `MAT-REQ-xxx` traceability tags.

@@ -1,4 +1,9 @@
 # =============================================================================
+# Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+# Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+# =============================================================================
+
+# =============================================================================
 # GCP Cloud Run — Matter/Thread Cloud Lab (no physical hardware)
 # =============================================================================
 # Prerequisites: gcloud auth login, enable run.googleapis.com

@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# =============================================================================
+# Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+# Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+# Unauthorized copying, distribution, or modification is strictly prohibited.
+# =============================================================================
+
 """
 Cloud Virtual Hardware Simulator (AWS / GCP / Docker)
 =====================================================
@@ -124,6 +130,8 @@ def health() -> dict:
         "status": "ok",
         "service": "vhw-cloud-simulator",
         "version": APP_VERSION,
+        "copyright": "Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.",
+        "author": "Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd",
         "provider": os.environ.get("MTT_CLOUD_PROVIDER", "local"),
         "kafka": bool(KAFKA_BOOTSTRAP),
         "devices": len(_devices),

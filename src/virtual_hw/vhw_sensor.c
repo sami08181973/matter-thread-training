@@ -3,6 +3,9 @@
  * @brief   Virtual sensor driver for cloud Matter sensor integration
  * @req     MAT-REQ-017
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #include "virtual_hw/vhw_sensor.h"

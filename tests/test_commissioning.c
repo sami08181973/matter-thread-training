@@ -2,6 +2,9 @@
  * @file    test_commissioning.c
  * @brief   Unit tests for Matter commissioning (QR and Manual codes)
  * @req     MAT-REQ-008, MAT-REQ-009
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #include "matter/matter_commissioning.h"

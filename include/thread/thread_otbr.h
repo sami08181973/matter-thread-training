@@ -3,6 +3,9 @@
  * @brief   OpenThread Border Router (OTBR) configuration for cloud lab
  * @req     MAT-REQ-024, MAT-REQ-025
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #ifndef THREAD_OTBR_H

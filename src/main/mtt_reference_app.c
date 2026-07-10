@@ -17,9 +17,13 @@
  * @pre     RTOS concepts (FreeRTOS) desirable
  * @pre     BLE and Wi-Fi basics
  * @pre     VS Code, ESP-IDF, or Nordic SDK experience advantageous
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #include "mtt_common.h"
+#include "mtt_copyright.h"
 #include "virtual_hw/vhw_gpio.h"
 #include "virtual_hw/vhw_sensor.h"
 #include "virtual_hw/vhw_actuator.h"
@@ -294,6 +298,8 @@ int main(void)
     printf("=============================================================\n");
     printf(" Matter-over-Thread Training Reference (Cloud Virtual HW)\n");
     printf(" Version %d.%d.%d\n", MTT_VERSION_MAJOR, MTT_VERSION_MINOR, MTT_VERSION_PATCH);
+    printf(" %s\n", MTT_COPYRIGHT_STRING);
+    printf(" %s\n", MTT_AUTHOR_STRING);
     printf("=============================================================\n");
 
     matter_diag_init(MTT_LOG_INFO, "mtt_reference.log");

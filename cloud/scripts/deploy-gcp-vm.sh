@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 # =============================================================================
+# Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+# Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+# =============================================================================
+
+# =============================================================================
 # Deploy full cloud lab on GCP Compute Engine VM (HTTP, no TLS complexity)
 # Recommended for C/C++ reference app against cloud simulator
 # =============================================================================

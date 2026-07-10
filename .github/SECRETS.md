@@ -1,3 +1,6 @@
+> **Copyright (c) 2026 Embedded AI Design labs Pvt Ltd.** All rights reserved.  
+> **Author:** Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+
 # GitHub Actions — Required Secrets & Variables
 
 Configure these in **Settings → Secrets and variables → Actions**.

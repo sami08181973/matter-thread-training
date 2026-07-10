@@ -3,6 +3,9 @@
  * @brief   Custom Matter cluster for training lab extensions
  * @req     MAT-REQ-015
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #ifndef MATTER_CLUSTER_CUSTOM_H

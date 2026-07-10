@@ -1,4 +1,9 @@
 # =============================================================================
+# Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+# Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+# =============================================================================
+
+# =============================================================================
 # Matter-over-Thread Cloud Lab — Docker Compose (no physical hardware)
 # Run locally, on AWS EC2, or GCP Compute Engine VM
 # =============================================================================

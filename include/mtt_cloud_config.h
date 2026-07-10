@@ -2,6 +2,9 @@
  * @file    mtt_cloud_config.h
  * @brief   Cloud provider configuration (AWS, GCP, local Docker)
  * @version 1.0.0
+
+ * @copyright Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+ * @author    Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
  */
 
 #ifndef MTT_CLOUD_CONFIG_H

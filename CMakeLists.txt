@@ -1,4 +1,9 @@
 # =============================================================================
+# Copyright (c) 2026 Embedded AI Design labs Pvt Ltd. All rights reserved.
+# Author: Muhammad Samiullah (CTO), Embedded AI Design labs Pvt Ltd
+# =============================================================================
+
+# =============================================================================
 # Matter-over-Thread Cloud Virtual Hardware Training Reference Application
 # =============================================================================
 # Build system: CMake + Ninja (TOOL-009, TOOL-010)
